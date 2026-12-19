@@ -6,13 +6,11 @@ Chat-RefinedTPP aims to make its public website and documentation usable with ke
 
 This statement covers the public static website and its demonstration video. It does not establish an accessibility assessment of the separately distributed local analysis application.
 
-The website includes responsive layouts, visible focus styling, native video controls and a reduced-motion preference for smooth scrolling. A full accessibility audit has not been completed, and conformance with a particular accessibility standard has not been certified.
+The website includes a skip link, responsive layouts, visible focus styling and native video controls. Smooth scrolling respects the reduced-motion preference. The demo and chapter links open the MP4 directly if JavaScript is disabled. When the video opens in a dialog, press Escape or activate Close video to pause it and return to the page. A full accessibility audit has not been completed, and conformance with a particular accessibility standard has not been certified.
 
 ## Known limitations
 
 The current 89-second promotional video has no dedicated caption track or accompanying transcript. Browser, operating system and assistive technology combinations have not all been tested.
-
-The public statistics charts currently contain explicitly labelled illustrative data. Their textual descriptions and legends should remain available when the charts change.
 
 ## Report a barrier
 
