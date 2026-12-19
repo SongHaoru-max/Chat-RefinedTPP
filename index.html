@@ -254,7 +254,7 @@
               <div><dt>Mapping</dt><dd>Assign each condition and select the Vehicle sample.</dd></div>
             </dl>
             <div class="links">
-              <a class="more chapter" data-demo href="assets/videos/Chat-RefinedTPP-Demo-89s.mp4#t=73"><span class="play" aria-hidden="true"></span>Watch P2 at 1:13</a>
+              <a class="more chapter" data-demo href="https://chat-refinedtpp.com/assets/videos/Chat-RefinedTPP-Demo-89s.mp4#t=73"><span class="play" aria-hidden="true"></span>Watch P2 at 1:13</a>
               <a class="more out" href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/docs/ARCHITECTURE.md#p2-stages">Explore P2 stages</a>
             </div>
           </article>
@@ -266,7 +266,7 @@
               <div><dt>Mapping</dt><dd>Map protein and peptide samples separately. Name exactly one protein sample <code>control</code>.</dd></div>
             </dl>
             <div class="links">
-              <a class="more chapter" data-demo href="assets/videos/Chat-RefinedTPP-Demo-89s.mp4#t=16"><span class="play" aria-hidden="true"></span>Watch G2 at 0:16</a>
+              <a class="more chapter" data-demo href="https://chat-refinedtpp.com/assets/videos/Chat-RefinedTPP-Demo-89s.mp4#t=16"><span class="play" aria-hidden="true"></span>Watch G2 at 0:16</a>
               <a class="more out" href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/docs/ARCHITECTURE.md#g2-stages">Explore G2 stages</a>
             </div>
           </article>
@@ -377,6 +377,12 @@
 
     // Keep the MP4 links usable without dialog support and for opening a new tab.
     if (typeof dialog.showModal === 'function') {
+      // The Pages preview host can return the entire MP4 for a byte-range request.
+      // Use the seekable copy on the project domain there. Local previews stay local.
+      const pagesHost = 'chat-refinedtpp.pages.dev';
+      if (location.hostname === pagesHost || location.hostname.endsWith('.' + pagesHost)) {
+        video.src = new URL(video.getAttribute('src'), 'https://chat-refinedtpp.com/');
+      }
       for (const link of document.querySelectorAll('[data-demo]')) {
         link.setAttribute('aria-haspopup', 'dialog');
         link.addEventListener('click', event => {
