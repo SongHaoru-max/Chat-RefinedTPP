@@ -68,11 +68,27 @@ def main():
                     p.wait_for_function('(s)=>document.querySelector(".report-actions h3")?.textContent.includes(s)',arg=rid[:8])
                     assert loc('.report-actions').count()==loc('.replot-panel').count()==1
                 t1,(p1,p2)=tasks['P2'];t2,(g1,g2)=tasks['G2']
+                p.route('**/api/runs/' + g1 + '/site-index', lambda route: route.fulfill(json={
+                    'rows': [{'id':'SG1', 'label':'test', 'table':'sites', 'line':1,
+                              'metric':'FDR_BH', 'delta':'0.11', 'value':'0.01',
+                              'candidates':[{'gene':'EGFR','accession':'P00533','site':'N361'}],
+                              'hit':True}]}))
                 gate('task','/api/tasks/'+t1)
                 button('P2').click();awaitgate('task')
                 button('G2').click();active('G2')
                 release('task');p.wait_for_timeout(160)
                 active('G2');tab('Results');checkrun(g1)
+                loc('.run-shortcuts').get_by_text('Result overview',exact=True).click()
+                metric = loc('.wb-summary th').nth(4)
+                metric.wait_for()
+                assert metric.inner_text() == 'FDR'
+                search = loc('.wb-summary .wb-filters input')
+                search.fill('unmatched-gene')
+                assert loc('.wb-summary tbody button').count() == 0
+                assert metric.inner_text() == 'FDR'
+                search.fill('')
+                p.keyboard.press('Escape')
+                print('PASS empty filter retains the FDR heading')
                 gate('run','/api/runs/'+g2)
                 history=p.get_by_label('Run history')
                 history.select_option(g2);awaitgate('run')

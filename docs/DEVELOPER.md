@@ -21,6 +21,8 @@ pipelines/native/p2 has six stage functions; g2 has ten. Each receives a per-run
 
 The development-only tools/extract_native.py records a reviewed AST-to-source extraction from the reference: it writes ordinary importable Python files. It is not used during execution. No runtime monkeypatch of builtins.input remains. Scientific formulas and statement order were retained and checked numerically against reference outputs. Reference files must not be edited for UI work. Future science changes require an explicit scientific revision and parity review; do not rerun extraction casually after manual native edits.
 
+G2 accepts UTF-8 FASTA files with or without a byte order mark. Preflight reports raw completeness for all samples and checks the selected protein control and enriched group. Peptide completeness is evaluated after Site Group aggregation. If more than three protein samples need an overlap plot and UpSetPlot is unavailable, the native pipeline warns and continues. The extractor reproduces both native G2 changes. The original scripts and statistical formulas are unchanged.
+
 PipelineResult records branch, output directory, metadata location, artifacts, observed events and reference hash. PipelineFailure identifies the scientific stage and original exception type. event_sink receives stage_started, stage_completed, warning, stage_failed and pipeline_completed records. backend/runner.py runs native analysis in an isolated subprocess and writes events.jsonl. One scientific process per analysis remains intentional: Matplotlib and numerical libraries are not advertised as thread-safe concurrent calls inside one interpreter.
 
 CLI example:
@@ -65,7 +67,7 @@ backend/report_jobs.py serializes derived report children with persistent queued
 
 backend/report_worker.py writes to a per-job staging directory; the parent validates expected files before publication. Failed/cancelled/timed-out workers retain previous reports. backend/report_versions.py registers separate report snapshots and copied previews. Handled publication failures roll back file replacements. Filesystem publication and database registration are not one crash-atomic transaction; snapshots start with newly generated reports and cannot recover previously overwritten history. Running jobs become interrupted on restart; queued jobs are retained. Timeouts default to120/300seconds for facts/model. Child termination does not guarantee remote provider billing cancellation. One report process and global two model slots are local limits, not distributed scheduling.
 
-backend/evidence.py scans the selected run table deterministically. Counts and hit rankings are computed across the whole table; the output excerpt remains bounded. Report source browsing requires ownership and blocks input/traversal paths. Source-ID validation checks citation existence only, not scientific entailment. Original and native scientific modules and backend/figures.py remain byte-identical to v0.4.0.
+backend/evidence.py scans the selected run table deterministically. Counts and hit rankings are computed across the whole table; the output excerpt remains bounded. Report source browsing requires ownership and blocks input/traversal paths. Source-ID validation checks citation existence only, not scientific entailment.
 
 Local accounts enforce API ownership within one installation. This release does not depend on email verification or a developer-operated cloud service.
 

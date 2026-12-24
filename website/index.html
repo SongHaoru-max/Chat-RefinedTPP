@@ -503,6 +503,13 @@
     const title = document.getElementById('videoTitle');
     const transcript = document.getElementById('transcript');
     let serial = 0;
+    let download, localFilm;
+    function releaseFilm() {
+      download?.abort();
+      download = null;
+      if (localFilm) URL.revokeObjectURL(localFilm);
+      localFilm = null;
+    }
     if (typeof dialog.showModal === 'function') {
       for (const link of document.querySelectorAll('[data-film]')) {
         link.setAttribute('aria-haspopup', 'dialog');
@@ -510,6 +517,7 @@
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           const id = ++serial;
+          releaseFilm();
           const legacy = link.dataset.film === 'old';
           const start = Number(link.hash.slice(3)) || 0;
           const source = new URL(link.href);
@@ -534,28 +542,59 @@
               video.append(track);
             }
           }
-          video.onloadedmetadata = () => {
-            if (serial === id && start) video.currentTime = start;
+          function play() {
+            video.play().catch(error => {
+              if (serial === id && dialog.open && error.name === 'NotAllowedError') {
+                statusLine.textContent = 'Press play in the video controls. ';
+              }
+            });
+          }
+          video.onloadeddata = async () => {
+            if (serial !== id || !start || !dialog.open) return;
+            // A host that ignores byte ranges may only allow seeking to zero.
+            // Use a local copy for this chapter and free it when the dialog closes.
+            if (!localFilm && source.origin === location.origin &&
+                (!video.seekable.length || video.seekable.end(video.seekable.length - 1) < start)) {
+              video.pause();
+              statusLine.textContent = 'Loading chapter… ';
+              const controller = download = new AbortController();
+              try {
+                const response = await fetch(source.href, {signal: controller.signal});
+                if (!response.ok) throw new Error('Video unavailable');
+                const data = await response.blob();
+                if (serial !== id || !dialog.open) return;
+                localFilm = URL.createObjectURL(data);
+                video.src = localFilm;
+                play();
+                return;
+              } catch (error) {
+                if (serial === id && dialog.open) {
+                  statusLine.textContent = 'Chapter unavailable. Playing from the beginning. ';
+                  play();
+                }
+                return;
+              }
+            }
+            statusLine.textContent = '';
+            video.currentTime = start;
           };
           video.onerror = () => {
             if (serial === id) statusLine.textContent = 'Unable to load the film. ';
           };
           dialog.showModal();
           video.src = source.href;
-          video.play().catch(error => {
-            if (serial === id && dialog.open && error.name === 'NotAllowedError') {
-              statusLine.textContent = 'Press play in the video controls. ';
-            }
-          });
+          play();
         });
       }
       dialog.addEventListener('close', () => {
+        if (dialog.open) return;
         serial++;
-        video.onloadedmetadata = video.onerror = null;
+        video.onloadeddata = video.onerror = null;
         video.pause();
         video.removeAttribute('src');
         video.replaceChildren();
         video.load();
+        releaseFilm();
         statusLine.textContent = '';
       });
     }

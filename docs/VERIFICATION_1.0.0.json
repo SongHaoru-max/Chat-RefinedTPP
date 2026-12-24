@@ -73,7 +73,7 @@
     "failed": 0
   },
   "plot_checks": "Recomputed BH adjustments from a local G2 significance table and confirmed identical adjusted values within rounding tolerance. Both publication views retain the same hit flags. No input data included.",
-  "scientific_baseline": "Pipelines preserved byte for byte from the accepted v1.0.0 application package. Earlier build comparison records do not cover later UI fixes.",
+  "scientific_baseline": "The original reference scripts and paired limma formulas are unchanged. The native G2 reader accepts a UTF-8 BOM and the optional overlap plot can be skipped when UpSetPlot is unavailable.",
   "release_recheck": {
     "tests": 121,
     "passed": 121,
@@ -82,7 +82,7 @@
     "dependency_warnings": 2,
     "elapsed_s": 292.17,
     "environment": "Linux, Python 3.12.16 and 3.13, R 4.5.0, limma 3.62.2 on PATH",
-    "scope": "Public-candidate package code in a fresh directory. Documentation and notices prepared separately."
+    "scope": "Earlier MIT candidate before the G2 input and result heading fixes. Documentation and notices prepared separately."
   },
   "maintainer_validation": {
     "date_reported": "2026-12-24",
@@ -94,5 +94,13 @@
     "Live third-party LLM output quality and cost",
     "Availability of remote metadata services",
     "Public deployment"
-  ]
+  ],
+  "release_review": {
+    "date": "2026-12-25",
+    "g2_input_tests": 6,
+    "browser_workspace_checks": 6,
+    "frontend_build": "passed",
+    "dom_interactions": "passed",
+    "scope": "Tests of G2 input validation and native stages, empty FDR selections, task and run switches, Agent state, draft isolation, report requests and saved-turn recovery."
+  }
 }

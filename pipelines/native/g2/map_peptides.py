@@ -10,7 +10,7 @@ def execute(state, config, inputs, output_dir):
     if not os.path.exists(state.fasta_file):
         raise FileNotFoundError(state.fasta_file)
     state.fasta_csv_file = os.path.join(state.intermediate_dir, 'uniprot_fasta_parsed.csv')
-    with open(state.fasta_file, 'r', encoding='utf-8') as state.f, open(state.fasta_csv_file, 'w', newline='', encoding='utf-8') as state.csvfile:
+    with open(state.fasta_file, 'r', encoding='utf-8-sig') as state.f, open(state.fasta_csv_file, 'w', newline='', encoding='utf-8') as state.csvfile:
         import csv
         state.writer = csv.writer(state.csvfile)
         state.writer.writerow(['Accession', 'Protein Name', 'Sequence'])
