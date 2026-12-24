@@ -523,9 +523,6 @@
           const source = new URL(link.href);
           direct.href = link.href;
           source.hash = '';
-          if (legacy && /(^|\.)chat-refinedtpp\.pages\.dev$/.test(location.hostname)) {
-            source.hostname = 'chat-refinedtpp.com';
-          }
           title.textContent = 'Chat-RefinedTPP · ' + (legacy ? 'v0.4.2-fix3 demo' : 'v1.0.0 launch film');
           video.setAttribute('aria-label', title.textContent);
           video.poster = legacy ? 'docs/assets/demo-preview.jpg' : 'docs/assets/launch-preview.jpg';
