@@ -1,0 +1,18 @@
+fastapi==0.150.0
+uvicorn==0.54.0
+python-multipart==0.0.32
+pandas==2.2.3; python_version < "3.14"
+pandas==2.3.3; python_version >= "3.14"
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+seaborn==0.13.2
+statsmodels==0.15.0
+matplotlib-venn==1.1.2
+Pillow>=11,<13
+
+langgraph==1.2.16
+
+gemmi==0.7.5
+mcp==1.29.0
+defusedxml==0.7.1

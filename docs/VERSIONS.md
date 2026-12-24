@@ -1,21 +1,28 @@
-# Versions
+# Versions and workflow changes
 
-Status recorded on **2026-11-08**, from the supplied packages and maintainer confirmation.
+[Download status](https://chat-refinedtpp.com/#download) · [Original demo](https://chat-refinedtpp.com/#demo)
 
-## Version roles and availability
+| Capability | v0.4.2-fix3 Demo | v0.5.0 | v1.0.0 |
+| --- | --- | --- | --- |
+| Local P2 and G2 | ✓ | ✓ | ✓ |
+| Report history and compatible run comparisons | — | ✓ | ✓ |
+| Paired limma for P2 and G2 | — | — | ✓ |
+| Protein and site searches with PubMed MCP | — | — | ✓ |
+| PDB and AlphaFold DB candidate views | — | — | ✓ |
+| Custom reports with editable model drafts | — | — | ✓ |
+| Film | 89-second demo | — | [Launch film transcript](FILM.md) |
 
-| Version | Maintainer decision | Distribution in this public repository |
-| --- | --- | --- |
-| **v0.5.0** | Accepted current formal version; retain its existing version number | Documentation only; source and installation archive withheld |
-| **v0.4.2-fix3** | Preserve as the fixed Demo version | Promotional demonstration and documentation; source and installation archive withheld |
+The development build v0.5.0-limma introduced the statistical implementation carried into v1.0.0. The plain v0.5.0 column describes the earlier accepted build.
 
-The supplied v0.5.0 package still calls itself a validation build and discusses a possible future v1.0.0. The maintainer has now confirmed acceptance and selected these two versions as the publication baselines. This updates their documented status; it does not rename either package, announce v1.0.0, create a release tag or publish a download.
+## What changed in v1.0.0
 
-## Shared capabilities
+- P2 fits treatments jointly and tests each against Vehicle. G2 uses a right-tailed comparison with the matched PQE. Replicate is a fixed block. Normality checks are diagnostic.
+- Save papers, structures and selected results from a completed run. A structural match cannot resolve ambiguous site localization on its own.
+- Manual reports work locally. Optional model drafts support passage review, source labels, English and Chinese.
+- Switching tasks isolates Agent activity and pending saves. Results show one evidence report panel per run. Cancelled or failed reports wait for explicit retry.
+- Identical BH values can form a horizontal row of points in G2. A companion view uses raw P values for height and retains the original decision flags. [Details](WORKSPACE_UPDATE.zh-CN.md).
 
-Both versions provide local accounts and tasks, P2/G2 inputs and validation, explicit run review, fixed scientific execution, run-specific evidence, figures, factual reports and optional model dialogue/interpretation. Both use a built React frontend, FastAPI backend and lightweight LangGraph dialogue orchestration. A model is not required for core analysis.
-
-The supported design is three matched biological replicate pairs: 129/126, 130/127 and 131/128. P1/G1 and the other draft branches are outside these versions.
+Historical statistics stay frozen. Use a new run with the same data and settings to compare methods.
 
 ## What changes in v0.5.0
 
@@ -32,25 +39,3 @@ The supported design is three matched biological replicate pairs: 129/126, 130/1
 | Upgrade and backup | Incremental database compatibility | Versioned database migration records and pre-upgrade SQLite backup; full data backup remains a separate operation |
 
 v0.5.0 also corrects old Learn-page headings and documentation carried over from earlier versions. These are documentation/version corrections, not new scientific methods.
-
-## Scientific continuity
-
-A direct byte comparison of the supplied archives found **28 scientific/pipeline and plotting Python files unchanged**: all 27 Python files under `pipelines/` and `backend/figures.py`. The reporting, context and installation improvements do not constitute a new P2/G2 statistical or plotting implementation.
-
-This comparison does not establish identical results for every input or environment. Preserve input files, configuration, exact software version and dependencies for reproducibility. PQEs and Site Groups remain the relevant statistical units; they must not be silently reported as unique proteins or definitively localized glycosites.
-
-## Acceptance and verification scope
-
-The maintainer's acceptance is recorded here. Package verification records are historical evidence of the tests actually performed, and include remaining native-platform checks. Acceptance does not imply an independent audit of every feature or certification for every OS, architecture or future Python release.
-
-- Both supplied packages include a built frontend, but no Python interpreter or `.venv`.
-- v0.5.0 package records describe Linux checks with Python 3.12 and 3.14. Shell-script availability alone does not establish native macOS verification.
-- The package contains Windows-specific path and worker-cleanup protections; this documentation update does not run new Windows, macOS or live-model tests.
-- Online model behavior depends on the configured provider. Mock-provider tests do not certify every provider/model combination.
-- Report history starts with snapshots generated by the newer version; previously overwritten reports cannot be recovered.
-
-## Future public release records
-
-Once distribution is authorized, publish a version-specific release note with its actual package filename, SHA-256 checksum, source revision, requirements, known limitations and licensing. Preserve the Demo baseline; corrections to its program require a new version rather than silently replacing the existing archive.
-
-The supplied installation ZIPs contain source files. Withholding source therefore also means withholding these ZIPs and not uploading them as Release assets in this documentation stage.

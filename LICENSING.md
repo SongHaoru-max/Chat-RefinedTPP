@@ -1,21 +1,14 @@
-# Licensing
+# License scope
 
-Chat-RefinedTPP publishes separate terms for website code, project branding and the demonstration video.
+Copyright (c) 2026 Haoru Song
 
-| Material | Applicable terms |
+| Material | Terms |
 | --- | --- |
-| Original website HTML, CSS and JavaScript, and repository documentation | [MIT License](LICENSE) |
-| Project logo and brand artwork, including embedded image data | [Logo usage policy](LOGO_LICENSE.md) |
-| Demonstration MP4 and other audiovisual assets | [Video usage policy](assets/videos/LICENSE.md) and [credits](assets/videos/CREDITS.md) |
-| Third-party code and media | Their respective upstream terms, recorded in [third-party notices](THIRD_PARTY_NOTICES.md) |
-| Analysis application source and installation packages | Terms will be specified when these are published |
+| Original Chat-RefinedTPP application code, website code and documentation | [MIT License](LICENSE) |
+| Project logo and brand artwork, including embedded images | [Logo policy](LOGO_LICENSE.md) |
+| Original demo, launch film, stills and captions | [Video usage policy](assets/videos/LICENSE.md) and [credits](assets/videos/CREDITS.md) |
+| Third-party software and media | Upstream terms recorded in [third-party notices](THIRD_PARTY_NOTICES.md) |
 
-The MIT grant covers the original website code and documentation to the extent the maintainer holds the relevant rights. Logo image data embedded in `index.html` remains subject to the logo policy. The video keeps its separate terms when downloaded or copied with the repository.
+Questions about branding or film reuse can be raised in a repository issue. Use a private contact channel for sensitive details.
 
-The current website license does not preselect a license for future platform-source or binary releases. A complete platform dependency inventory, including LangGraph, figures4papers, assistant-ui and thinking-orbs, will be finalized before those releases.
-
-## Permission requests
-
-Use a repository issue to request permission to reuse the project logo or video. Identify the material and proposed use. If the request contains sensitive details, request a private contact channel first.
-
-Upstream terms continue to govern third-party material. The maintainer can grant permission only for rights they hold or are authorized to grant.
+See the [application distribution notes](DISTRIBUTION.md) and [component inventory](docs/DEPENDENCIES.json).

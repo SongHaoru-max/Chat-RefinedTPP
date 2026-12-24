@@ -4,9 +4,7 @@ Chat-RefinedTPP is developed and maintained by Haoru Song (宋昊儒). Contribut
 
 ## Scope
 
-The public repository currently contains the static website, demonstration video and platform documentation. Documentation describes the accepted v0.5.0 and retained v0.4.2-fix3 Demo; application source and installation ZIPs are withheld. Both supplied ZIPs contain source, so do not upload them as a workaround for the source-publication boundary. Keep proposals aligned with the files and features available here. Discuss substantial additions in an issue before implementation.
-
-Follow [version notes](docs/VERSIONS.md) and the [repository plan](docs/REPOSITORY_PLAN.md). Future platform source should preserve its existing backend/frontend/pipeline structure and use tags for versions. Edit the site in `website/` and follow the [website guide](docs/WEBSITE.md). Keep the temporary root copies unchanged during the switch.
+Keep website assets under website/ and follow [version notes](docs/VERSIONS.md) and the [repository plan](docs/REPOSITORY_PLAN.md). Include tests for changes to application behavior. Use a release for approved archives. Keep real inputs, private logs, credentials and local databases out of pull requests.
 
 Describe reproducible bugs using the bug report form. Use the feature request form for suggestions, documentation improvements and accessibility concerns. Chinese and English reports are welcome.
 
@@ -27,7 +25,7 @@ Keep changes small enough to inspect. Preserve the project's developer attributi
 
 ## Licensing
 
-Follow [LICENSING.md](LICENSING.md) when proposing reuse or redistribution. Contributions to original website code and repository documentation are submitted under the [MIT License](LICENSE), unless separately agreed with the maintainer. Logo, video and third-party asset contributions need their own provenance and permissions. Obtain an explicit maintainer decision before changing licensing scope or third-party notices.
+Follow [LICENSING.md](LICENSING.md) when proposing reuse or redistribution. Contributions to original application code, website code and repository documentation are submitted under the [MIT License](LICENSE), unless separately agreed with the maintainer. Logo, video and third-party asset contributions need their own provenance and permissions. Obtain an explicit maintainer decision before changing licensing scope or third-party notices.
 
 ## Conduct
 

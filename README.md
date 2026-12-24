@@ -2,114 +2,67 @@
 
 <img src="docs/assets/chat-refinedtpp-logo.png" width="180" height="180" alt="Chat-RefinedTPP logo">
 
-[![Version 0.5.0](https://img.shields.io/badge/Version-0.5.0-3b82f6)](docs/VERSIONS.md)
-[![Python 3.12 or newer for v0.5.0](https://img.shields.io/badge/Python-3.12%2B-3776ab?logo=python&logoColor=white)](docs/QUICKSTART.md)
+[![Version 1.0.0](https://img.shields.io/badge/Version-1.0.0-3b82f6)](docs/VERSIONS.md)
+[![Python 3.12 or newer for v1.0.0](https://img.shields.io/badge/Python-3.12%2B-3776ab?logo=python&logoColor=white)](docs/QUICKSTART.md)
 [![Supported pipelines P2 and G2](https://img.shields.io/badge/Pipelines-P2%20%2F%20G2-0f766e)](docs/ARCHITECTURE.md)
-[![Website and docs licensed under MIT](https://img.shields.io/badge/Website%20%26%20docs-MIT-64748b)](LICENSING.md)
+[![Application, website and documentation licensed under MIT](https://img.shields.io/badge/License-MIT-64748b)](LICENSING.md)
 [![Refined-TPP method in JACS 2025](https://img.shields.io/badge/Method-JACS%202025-d97706)](https://doi.org/10.1021/jacs.5c08065)
 
 # Chat-RefinedTPP
 
 **An AI Agent–Assisted Processing and Analysis Platform for TMT-based Refined-TPP Quantitative Data**
 
-A task-specific agent harness for experimental design, quality control, analysis and evidence-linked interpretation.
+Compare thermal shifts in proteins and N-glycosite groups. Connect results to papers, structures and a report you can review.
 
 **Principal Developer & Maintainer: Haoru Song (宋昊儒)**
 
-[Website](https://chat-refinedtpp.com/) · [Watch the demo](https://chat-refinedtpp.com/#demo) · [Documentation](docs/README.md) · [Feedback](https://github.com/SongHaoru-max/Chat-RefinedTPP/issues/new/choose)
+[Website](https://chat-refinedtpp.com/) · [Original demo](https://chat-refinedtpp.com/#demo) · [Documentation](docs/README.md) · [Feedback](https://github.com/SongHaoru-max/Chat-RefinedTPP/issues/new/choose)
 
 </div>
 
-## 📖 Introduction
+## Chat-RefinedTPP v1.0.0
 
-**Chat-RefinedTPP** provides a local research workspace for TMT-based [Refined-TPP](https://doi.org/10.1021/jacs.5c08065) data, from database-search reporter tables to quality-controlled results, figures and reports. It brings together **protein-centered P2** and **N-glycosite Site Group G2** workflows with an Agent that helps clarify experimental design and interpret recorded evidence.
+Chat-RefinedTPP runs TMT-based Refined-TPP analysis on your computer. You map samples and approve each run. Fixed pipelines calculate the results. An optional agent helps you review the design and evidence.
 
-Researchers review sample assignments, parameters and the analysis plan before execution. Fixed scientific programs perform the calculations; the Agent works through defined tools and does not choose arbitrary statistical methods or execute arbitrary code.
+**Availability** · The application source is included here. The packaged download is pending release verification.
 
-> **Current status:** v0.5.0 is the maintainer-accepted current version. v0.4.2-fix3 is retained as the fixed Demo baseline. This public repository currently publishes the website and documentation; application source and installation archives are being withheld. No public application download is available yet.
+[What changed since the demo](docs/VERSIONS.md)
 
-## ▶️ Demo
+## Choose a workflow
 
-[![Watch the 89-second Chat-RefinedTPP Demo video; preview shows quantitative evidence from the promotional film](docs/assets/demo-preview.jpg)](https://chat-refinedtpp.com/assets/videos/Chat-RefinedTPP-Demo-89s.mp4)
-
-**[▶ Play the 89-second video](https://chat-refinedtpp.com/assets/videos/Chat-RefinedTPP-Demo-89s.mp4)** · [View on the website](https://chat-refinedtpp.com/#demo)
-
-Click the preview to open the MP4 in your browser. The film illustrates the **v0.4.2-fix3 Demo** workflow; [version notes](docs/VERSIONS.md) describe changes in the accepted v0.5.0. The preview is a frame from the existing film, not a v0.5.0 application screenshot. [Video and preview usage terms](assets/videos/LICENSE.md) apply separately from the website/documentation MIT license.
-
-## 🚀 Versions and getting started
-
-| Version | Role | Public availability |
+| | P2 · Proteins | G2 · N-glycosites |
 | --- | --- | --- |
-| **v0.5.0** | Accepted current version for local use | Documentation available; application archive and source not yet published |
-| **v0.4.2-fix3** | Fixed historical Demo baseline | Promotional demonstration available; application archive and source not yet published |
+| Input | Protein reporter CSV | Protein CSV, enriched peptide CSV and matching UniProt FASTA |
+| Mapping | Assign each treatment and Vehicle | Map protein and peptide samples separately. Name exactly one protein sample control |
+| Analysis | Compare each treatment with Vehicle in a joint paired limma model using two-sided contrasts | Test whether normalized Site Group Rm exceeds its matched protein reference using a right-tailed paired limma test |
+| Explore | Select a protein quantitative entity (PQE), contrast and member | Inspect candidate residues and verify UniProt sequence mapping |
+| PubMed MCP | Search by gene symbol or UniProt accession | Search for a specific N-glycosite by adding the residue, e.g. `/pubmed EGFR N361` |
+| Structure visualization | — | View candidate residues in PDB structures or AlphaFold DB models |
 
-Version acceptance and public distribution are separate. The current version remains **v0.5.0**; older package notes proposing promotion to v1.0.0 do not announce a released v1.0.0. See [version differences](docs/VERSIONS.md).
+Both pipelines use PEAKS-style TMT reporter tables with three matched biological replicates (129/126, 130/127, 131/128). A PQE can contain several proteins. A Site Group may contain several candidates that share a test. [See the analysis stages](docs/ARCHITECTURE.md).
 
-If you already have an authorized package, follow the [local installation guide](docs/QUICKSTART.md). Cloning this public repository currently gives you the website and documentation, not the runnable analysis application.
+## From a result to a report
 
-## 💡 Core capabilities
+1. Review the frozen settings, quality control and source table.
+2. Select references from PubMed MCP. For G2, check the chain, residue and mapping before saving a structure view.
+3. Open **Results → Custom report**. Combine results, figures, papers and notes from one run.
+4. Optionally preview the evidence sent to your model. Edit or accept individual English or Chinese passages, then export HTML or print to PDF.
 
-| Capability | What the platform provides |
-| --- | --- |
-| **Guided experimental design** | Discuss the experiment, choose P2/G2, check required files and explicitly map sample conditions |
-| **Reproducible analysis** | Review inputs and configuration before running; preserve run-specific inputs, parameters and source provenance |
-| **Scientific QC** | Inspect completeness, Rm variability, ΔRm and the statistical route recorded by the pipeline |
-| **Evidence-linked results** | Browse and download tables, figures and reports; ask questions about the selected run |
-| **Report management** | Generate factual reports locally; optionally request model interpretation; v0.5.0 adds report history snapshots |
-| **Run context and comparison** | v0.5.0 separates model history by selected run and compares compatible runs within a task |
+Analysis, factual reports and manual export work without a model. Database lookups send queries to external services. Model requests can send conversation context, experimental settings and selected data to your provider.
 
-Core analysis, figures and factual reports work without an external model. Free-form model dialogue and model interpretations require a configured provider. Model interpretations are drafts for scientific review.
+## Run locally
 
-## 🧬 Supported pipelines and input data
+v1.0.0 requires **Python 3.12+**, **R** and **Bioconductor limma**. The application package includes a built frontend. First setup downloads dependencies. Ordinary use requires no Node.js installation.
 
-| Pipeline | Analysis unit | Required uploads |
-| --- | --- | --- |
-| **P2** | Protein Quantitative Entities (PQEs) | Protein reporter CSV; map conditions and select Vehicle |
-| **G2** | N-glycosite Site Groups with protein-reference PQEs | Protein reporter CSV, enriched peptide reporter CSV and matching UniProt FASTA; map protein and peptide samples separately |
+[Installation](docs/QUICKSTART.md) · [中文指南](docs/V1.0.0.zh-CN.md) · [Upgrade and backup](docs/QUICKSTART.md#upgrade-and-backup) · [Documentation](docs/README.md) · [Developer guide](docs/DEVELOPER.md) · [Test scope](docs/VERIFICATION_1.0.0.json)
 
-Both versions support **three matched biological replicate pairs**, with high/low reporter pairing **129/126, 130/127 and 131/128**. Reporter channels alone do not establish biological independence. The accepted input layout is PEAKS-style `Sample N` / TMT126–131 reporter data, not raw instrument files or an arbitrary proteomics table.
+## Original demo
 
-G2 requires exactly one protein sample named `control`. PQE and Site Group intermediate tables are generated by the application. Counts are reported in those units and do not automatically equal unique proteins or uniquely localized glycosites.
+[![Watch the original v0.4.2-fix3 demo](docs/assets/demo-preview.jpg)](https://chat-refinedtpp.com/assets/videos/Chat-RefinedTPP-Demo-89s.mp4)
 
-**P1/P3/P4 and G1/G3/G4 are not implemented in these two platform versions.** The draft project's broader eight-branch design is not the current support matrix. See [workflow and architecture](docs/ARCHITECTURE.md).
+[Original 89-second film](https://chat-refinedtpp.com/#demo) · [G2 at 0:16](https://chat-refinedtpp.com/assets/videos/Chat-RefinedTPP-Demo-89s.mp4#t=16) · [P2 at 1:13](https://chat-refinedtpp.com/assets/videos/Chat-RefinedTPP-Demo-89s.mp4#t=73)
 
-## 🔄 Workflow
-
-1. **Describe the experiment** and confirm the supported analysis branch.
-2. **Upload input tables** inside the task and check condition mapping and replicate design.
-3. **Validate and review** saved parameters, input identity and the run plan; explicitly confirm execution.
-4. **Run the scientific pipeline**, then inspect QC, tables and generated figures.
-5. **Review the evidence report**, optionally request model interpretation and download the complete result archive.
-
-The [89-second promotional video](https://chat-refinedtpp.com/#demo) illustrates the earlier Demo workflow. [Version notes](docs/VERSIONS.md) explain the changes in v0.5.0. Platform and pipeline figures are being prepared.
-
-## 💻 Local installation
-
-| Package | Python | Entry points |
-| --- | --- | --- |
-| v0.5.0 | User-installed Python **3.12 or newer**; dependency compatibility still applies | Windows: `setup.bat`, then `start.bat`; Linux/macOS: `bash setup.sh`, then `bash start.sh` |
-| v0.4.2-fix3 | User-installed Python **3.12.x** for the Windows installer | `setup.bat`, then `start.bat` |
-
-Both packages include a built frontend and do **not** bundle Python or a virtual environment. Ordinary use does not require Node.js. First-time dependency installation requires internet access. The local application opens at **http://127.0.0.1:8000**.
-
-v0.5.0 includes Linux/macOS shell entry points. Package verification covers recorded Linux environments; native macOS verification is not established by those scripts. The maintainer has accepted v0.5.0, without extending its recorded verification to every OS or future Python release.
-
-## 🔐 Data and model boundaries
-
-Analysis runs on the user's computer. Local accounts associate tasks with users within that installation; they do not prevent the computer's administrator from accessing its files. When an online model is enabled, relevant dialogue, configuration and requested result evidence may be sent to the configured provider. Automatic model interpretations are off by default.
-
-The public website is a project and documentation site, not a hosted analysis service. Public issues and pull requests must not contain API keys, account databases or unpublished experiments.
-
-## 📁 Repository and documentation
-
-The repository is being prepared to host the platform in a later, separately reviewed publication. The [website](docs/WEBSITE.md) is served from `website/`. The root homepage and video remain available during the transition. The [repository plan](docs/REPOSITORY_PLAN.md) preserves the application's existing module layout, keeps the website separate and uses version tags rather than duplicate version folders.
-
-- [Documentation index](docs/README.md)
-- [Versions and changes](docs/VERSIONS.md)
-- [Installation and upgrade](docs/QUICKSTART.md)
-- [Platform architecture and pipeline stages](docs/ARCHITECTURE.md)
-- [Website maintenance](docs/WEBSITE.md)
-- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Accessibility](ACCESSIBILITY.md)
+The original demo predates paired limma. Older runs retain their original statistics. Start a new run to use the v1.0.0 analysis.
 
 ## 📚 Research and citation
 
@@ -123,6 +76,8 @@ Developed and maintained by **Haoru Song (宋昊儒)**, Haojie Lu Lab, Fudan Uni
 
 Use [GitHub Issues](https://github.com/SongHaoru-max/Chat-RefinedTPP/issues/new/choose) for functional bugs, documentation feedback and feature requests. Follow the [security policy](SECURITY.md) for private vulnerability reports and the [code of conduct](CODE_OF_CONDUCT.md) in project discussions.
 
-## 📜 Licensing
+## Licensing and contributions
 
-Original website code and repository documentation are licensed under [MIT](LICENSE). [Logo](LOGO_LICENSE.md) and [video](assets/videos/LICENSE.md) policies are separate; third-party material retains its upstream terms. **Application-source and installation-package terms will be specified before public distribution.** See [LICENSING.md](LICENSING.md) and [video credits](assets/videos/CREDITS.md).
+The [MIT license](LICENSE) covers original application code, website code and documentation. The [logo](LOGO_LICENSE.md), [videos](assets/videos/LICENSE.md) and [third-party components](THIRD_PARTY_NOTICES.md) have separate terms. See the [distribution notes](DISTRIBUTION.md) and [application notices](docs/THIRD_PARTY_NOTICES.md).
+
+[Licensing](LICENSING.md) · [Video credits](assets/videos/CREDITS.md) · [Contributing](CONTRIBUTING.md) · [Accessibility](ACCESSIBILITY.md) · [Website maintenance](docs/WEBSITE.md)

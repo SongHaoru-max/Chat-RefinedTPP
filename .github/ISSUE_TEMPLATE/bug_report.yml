@@ -16,7 +16,11 @@ body:
         - Website
         - Demonstration video
         - Documentation
-        - Separately obtained application build
+        - Local installation or upgrade
+        - P2 or G2 analysis
+        - Agent or task switching
+        - Literature or structures
+        - Reports or export
         - Other
     validations:
       required: true
@@ -24,7 +28,7 @@ body:
     id: version
     attributes:
       label: Page or software version
-      description: Give the URL, or exact build (v0.5.0 current / v0.4.2-fix3 Demo) and where you obtained it. Public application downloads are not yet available here.
+      description: Give the URL or exact version, where you obtained it and whether you used the original demo, launch film or local workspace.
     validations:
       required: true
   - type: textarea

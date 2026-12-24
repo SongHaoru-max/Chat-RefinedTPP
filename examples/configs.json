@@ -1,0 +1,18 @@
+{
+  "P2": {
+    "protein_samples": {
+      "1": "Vehicle",
+      "2": "Treatment"
+    },
+    "vehicle": "Vehicle"
+  },
+  "G2": {
+    "protein_samples": {
+      "1": "control"
+    },
+    "peptide_samples": {
+      "1": "N-Glyco"
+    },
+    "glycosite_group": "N-Glyco"
+  }
+}

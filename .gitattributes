@@ -1,0 +1,8 @@
+* text=auto
+pipelines/** -text
+frontend/dist/** -text
+*.sh text eol=lf
+*.jpg binary
+*.png binary
+*.whl binary
+*.mp4 binary
