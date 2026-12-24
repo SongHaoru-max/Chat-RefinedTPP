@@ -8,6 +8,6 @@ Preview from the repository root with the following command, then open http://12
 python -m http.server 8080 --bind 127.0.0.1 --directory website
 ~~~
 
-Use a server with byte-range support to check chapter seeks. Verify the Pages preview and custom domain before merging. Test keyboard focus, captions, both films, chapter offsets and pause on close. Keep the historical MP4 path, #demo and #download. Verify the #film section when the v1.0.0 launch film is deployed. The legacy player uses the production MP4 for seeking on the Pages preview host.
+Test chapter links both with and without HTTP byte-range support. When a same-origin video cannot seek to the chapter, the player loads the complete file for that playback. Closing the dialog cancels that request and releases the temporary URL. Verify the Pages preview and custom domain before merging. Test keyboard focus, captions, both films, chapter offsets and pause on close. Keep the historical MP4 path, #demo and #download. The new #film section links to the v1.0.0 launch film. Both videos use the same origin as the page so that the preview can play chapters independently of the production domain.
 
 Check that no backend, environment, data or source tree is in the deployment output. Inspect actual response bodies if the host returns HTML for missing paths. Offer downloads only after checking the GitHub release assets against their SHA-256 values.

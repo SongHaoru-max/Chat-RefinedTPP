@@ -1,6 +1,6 @@
 # Chat-RefinedTPP v1.0.0 launch film
 
-90.4 seconds · English narration · English and Simplified Chinese captions
+[Watch the film](https://chat-refinedtpp.com/#film) · 90.4 seconds · English narration · English and Simplified Chinese captions
 
 ## 00:00.2 · Question
 

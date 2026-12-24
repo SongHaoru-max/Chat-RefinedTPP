@@ -1,6 +1,6 @@
 # Versions and workflow changes
 
-[Download status](https://chat-refinedtpp.com/#download) · [Original demo](https://chat-refinedtpp.com/#demo)
+[Download status](https://chat-refinedtpp.com/#download) · [Launch film](https://chat-refinedtpp.com/#film) · [Original demo](https://chat-refinedtpp.com/#demo)
 
 | Capability | v0.4.2-fix3 Demo | v0.5.0 | v1.0.0 |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@
 | Protein and site searches with PubMed MCP | — | — | ✓ |
 | PDB and AlphaFold DB candidate views | — | — | ✓ |
 | Custom reports with editable model drafts | — | — | ✓ |
-| Film | 89-second demo | — | [Launch film transcript](FILM.md) |
+| Film | 89-second demo | — | 90-second launch film |
 
 The development build v0.5.0-limma introduced the statistical implementation carried into v1.0.0. The plain v0.5.0 column describes the earlier accepted build.
 

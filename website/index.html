@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chat-RefinedTPP — Local Refined-TPP analysis</title>
-  <meta name="description" content="Explore local TMT-based Refined-TPP analysis for proteins and N-glycosite groups. Watch the demo, compare P2 and G2 inputs and read the v1.0.0 guides.">
+  <title>Chat-RefinedTPP v1.0.0 | Thermal proteome profiling</title>
+  <meta name="description" content="Analyze TMT-based Refined-TPP experiments locally. Compare proteins with P2, explore N-glycosites with G2 and assemble a report with references.">
   <link rel="canonical" href="https://chat-refinedtpp.com/">
-  <meta property="og:title" content="Chat-RefinedTPP — Local Refined-TPP analysis">
-  <meta property="og:description" content="Watch the 89-second demo and explore the P2 and G2 workflows.">
+  <link rel="icon" href="docs/assets/logo.png">
+  <meta property="og:title" content="Chat-RefinedTPP v1.0.0">
+  <meta property="og:description" content="See how heating reveals changes in protein stability, then explore a site in 3D and review the evidence in a report.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chat-refinedtpp.com/">
-  <meta property="og:image" content="https://chat-refinedtpp.com/docs/assets/demo-preview.jpg">
-  <meta property="og:image:alt" content="Demo frame illustrating protein and site signals across replicates">
+  <meta property="og:image" content="https://chat-refinedtpp.com/docs/assets/launch-preview.jpg">
+  <meta property="og:image:alt" content="EGFR N361 in the v1.0.0 launch film">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
     :root {
       color-scheme: light;
@@ -108,9 +110,25 @@
     .chapter .play { margin-right: .6em; }
     .chapter:hover { color: var(--blue); }
     .chapter b { margin-left: auto; font: 600 .93rem var(--mono); color: var(--blue); }
-    .chapter:first-of-type b { color: #006967; }
-    .availability { margin: 2rem auto 0; color: var(--muted); text-align: center; font-size: .91rem; }
-    .availability a { font-weight: 600; margin-right: .5rem; }
+    .hero .v { font-size: .95em; margin-left: .6rem; color: #d3edff; letter-spacing: .02em; text-transform: none; padding: .18rem .48rem; border: 1px solid #a0d5ff80; border-radius: .4rem; }
+    .movie-links, dialog p { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: .6rem 1.15rem; }
+    .movie-links { margin-top: 1.4rem; font-size: .94rem; color: #94a8c2; }
+    .movie-links a { color: #3b5677; text-decoration-color: #9ab2cf; }
+    .movie-links a:hover { color: var(--blue); }
+    .chapter { padding-block: .82rem; }
+    .chapter:nth-of-type(2) b { color: #007572; }
+    .chapter:first-of-type b { color: var(--blue); }
+    .chapter:last-child b { color: #6640a2; }
+    .preview { border: 1px solid #dfebfc; }
+    #download { display: grid; grid-template-columns: 1fr 16rem; gap: 6%; align-items: center; margin-bottom: 2.45rem; }
+    #download h2 { font-size: clamp(1.95rem, 3.6vw, 3rem); margin: .6rem 0 1rem; }
+    #download p:not(.label) { color: var(--muted); }
+    .get { display: grid; gap: .65rem; text-align: center; font-size: .93rem; }
+    .get .state { text-wrap: balance; }
+    .get .release { background: var(--blue); color: white; text-decoration: none; }
+    .get .release:hover { background: #0b347e; }
+    .archive { margin-top: .7rem; }
+    #playbackStatus:empty { display: none; }
 
     /* Workflows share the same six-channel design. */
     #workflows { padding-block: var(--space); display: grid; grid-template-columns: 40% 1fr; gap: 9%; }
@@ -209,8 +227,10 @@
       .disc { width: 2.65rem; height: 2.65rem; font-size: 1rem; }
       .film > div { padding-inline: .6rem; }
       .film h2 { flex-wrap: wrap; gap: .35rem 1rem; font-size: .69rem; }
-      .availability { max-width: 26rem; margin-top: 1.65rem; text-wrap: balance; }
-      .availability a { display: block; margin: 0 0 .3rem; }
+      #download { grid-template-columns: 1fr; gap: 1.4rem; }
+      .get { width: min(18rem, 100%); text-align: left; }
+      .movie-links { font-size: .85rem; gap: .5rem; }
+      .hero .v { display: block; margin: .7rem auto 0; width: fit-content; }
       #workflows, .guide .wrap, #news, #research .wrap { display: block; max-width: 34rem; }
       .pairing { margin: 1rem auto; max-width: 22rem; }
       .pairs { margin: 0 auto 2.25rem; max-width: 22rem; }
@@ -250,7 +270,8 @@
       <nav aria-label="Main navigation">
         <a href="#workflows">Workflows</a>
         <a href="#docs">Docs</a>
-        <a href="#news">Versions</a>
+        <a href="#download">Release</a>
+        <a href="#demo">Demo</a>
         <a href="#research">Cite</a>
       </nav>
       <a class="btn out" href="https://github.com/SongHaoru-max/Chat-RefinedTPP">GitHub</a>
@@ -258,7 +279,7 @@
   </header>
 
   <main id="home" tabindex="-1">
-    <section id="demo" class="hero" aria-labelledby="title">
+    <section id="intro" class="hero" aria-labelledby="title">
       <svg class="field" viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true" fill="none">
         <defs>
           <linearGradient id="traces">
@@ -290,42 +311,41 @@
         </g>
       </svg>
       <div class="wrap">
-        <p class="label">TMT-based thermal proteome profiling</p>
+        <p class="label">TMT-based thermal proteome profiling <span class="v">v1.0.0</span></p>
         <h1 id="title"><em>Chat</em>-RefinedTPP</h1>
-        <p class="lede">Explore thermal shifts in proteins and N-glycosites on your computer. Plan runs and inspect the evidence with an optional AI agent.</p>
+        <p class="lede">Compare thermal shifts across proteins and N-glycosites. Explore structures, find papers on PubMed and write a report from your results.</p>
         <div class="actions">
-          <a class="btn primary" data-demo href="assets/videos/Chat-RefinedTPP-Demo-89s.mp4"><span class="play" aria-hidden="true"></span>Watch demo <small>1:29</small></a>
-          <a class="btn" href="#workflows">Explore workflows <span aria-hidden="true">↓</span></a>
+          <a class="btn primary" data-film="new" href="assets/videos/Chat-RefinedTPP-v1.0.0.mp4"><span class="play" aria-hidden="true"></span>Watch launch film <small>1:30</small></a>
+          <a class="btn" href="#download">Release details <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
-    <section class="film wrap" aria-labelledby="chapters">
-      <a class="preview" data-demo href="assets/videos/Chat-RefinedTPP-Demo-89s.mp4" aria-label="Play the full v0.4.2-fix3 demo, 1:29">
-        <img src="docs/assets/demo-preview.jpg" alt="" width="1200" height="675" fetchpriority="high">
+    <section class="film wrap" id="film" aria-labelledby="chapters">
+      <a class="preview" data-film="new" href="assets/videos/Chat-RefinedTPP-v1.0.0.mp4" aria-label="Play the 90-second v1.0.0 launch film">
+        <img src="docs/assets/launch-preview.jpg" alt="" width="1280" height="720" fetchpriority="high">
         <span class="disc" aria-hidden="true"><span class="play"></span></span>
       </a>
       <div>
-        <h2 class="label" id="chapters">Jump to a chapter <span>v0.4.2-fix3 Demo</span></h2>
-        <a class="chapter" data-demo href="https://chat-refinedtpp.com/assets/videos/Chat-RefinedTPP-Demo-89s.mp4#t=16">
-          <small><span class="play" aria-hidden="true"></span>0:16</small>
-          How does an N-glycosite compare with its protein?
-          <b>G2</b>
+        <h2 class="label" id="chapters">In the film <span>English audio · EN / 中文 CC</span></h2>
+        <a class="chapter" data-film="new" href="assets/videos/Chat-RefinedTPP-v1.0.0.mp4#t=56.4">
+          <small><span class="play" aria-hidden="true"></span>0:56</small>From a protein shift to PubMed<b>P2</b>
         </a>
-        <a class="chapter" data-demo href="https://chat-refinedtpp.com/assets/videos/Chat-RefinedTPP-Demo-89s.mp4#t=73">
-          <small><span class="play" aria-hidden="true"></span>1:13</small>
-          Which proteins show a thermal shift?
-          <b>P2</b>
+        <a class="chapter" data-film="new" href="assets/videos/Chat-RefinedTPP-v1.0.0.mp4#t=68">
+          <small><span class="play" aria-hidden="true"></span>1:08</small>Zoom in on EGFR N361<b>G2</b>
+        </a>
+        <a class="chapter" data-film="new" href="assets/videos/Chat-RefinedTPP-v1.0.0.mp4#t=76.6">
+          <small><span class="play" aria-hidden="true"></span>1:17</small>Review an AI draft before export<b>Report</b>
         </a>
       </div>
     </section>
-    <p class="wrap availability" id="download"><a href="https://github.com/SongHaoru-max/Chat-RefinedTPP">v1.0.0 source</a> · <a href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/docs/QUICKSTART.md">Installation guide</a> · Packaged download pending verification.</p>
+    <div class="wrap movie-links"><a href="#demo">Original demo · v0.4.2-fix3</a><span aria-hidden="true">/</span><a href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/docs/FILM.md">Film transcript</a></div>
 
     <section class="wrap" id="workflows" aria-labelledby="workflows-title">
       <div class="about">
         <p class="label">Scientific workflows</p>
         <h2 id="workflows-title">One design, two comparisons</h2>
-        <p>Both workflows use PEAKS-style TMT reporter tables with three matched biological replicate pairs.</p>
+        <p>Both workflows use PEAKS-style TMT reporter tables and three matched biological replicate pairs. Paired limma models account for the replicate design.</p>
         <figure>
           <svg class="pairing" viewBox="0 0 400 164" aria-hidden="true">
             <g fill="none" stroke-width="2.5">
@@ -386,7 +406,11 @@
           <summary>How can I check an interpretation?</summary>
           <p>Ask the agent which table or figure supports a finding. Check its references against the selected run’s settings and results. You can open the original evidence in the workspace and review the interpretation yourself.</p>
         </details>
-        <p class="privacy"><strong>Online models are optional.</strong> If enabled, the provider may receive relevant dialogue, analysis settings and selected results.</p>
+        <details>
+          <summary>What goes into a custom report?</summary>
+          <p>Choose results, figures, structures and citations from one run. Add your notes or preview the evidence you want a model to use. Review and edit each passage before exporting HTML or printing to PDF.</p>
+        </details>
+        <p class="privacy"><strong>Analysis runs locally.</strong> Public database searches send queries and identifiers to external services. A model is optional. If you enable one, your provider may receive dialogue, analysis settings and selected evidence.</p>
         <div class="links" role="group" aria-label="Documentation">
           <a class="out" href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/docs/README.md">All documentation</a>
           <a class="out" href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/docs/QUICKSTART.md">Installation and first run</a>
@@ -397,23 +421,42 @@
     </section>
 
     <section class="wrap" id="news" aria-labelledby="news-title">
-      <h2 id="news-title">Versions and availability</h2>
+      <div id="download">
+        <div>
+          <p class="label">Local application</p>
+          <h2 id="news-title">Chat-RefinedTPP v1.0.0</h2>
+          <p>Requires Python 3.12 or later, R and Bioconductor limma. The package includes the built interface. You can run both analyses without a model key.</p>
+        </div>
+        <div class="get">
+          <!-- ACTIONS -->
+          <p class="state">The application download is pending.</p>
+          <a class="btn release" href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/docs/QUICKSTART.md">Check requirements</a>
+          <!-- END ACTIONS -->
+        </div>
+      </div>
       <article class="version">
-        <h3>v1.0.0 <span>Source available</span></h3>
-        <p>Paired limma analysis, protein and site searches with PubMed MCP, 3D structure views and custom reports with optional AI drafting.</p>
+        <h3>v1.0.0 <span>Launch film</span></h3>
+        <p>Paired limma analysis, protein and site searches with PubMed MCP, 3D structure views and custom reports with optional AI drafting. <a href="#film">Watch the film</a></p>
       </article>
       <article class="version">
         <h3>v0.5.0 <span>Earlier version</span></h3>
         <p>Introduced report history, conversations tied to a run and comparisons across compatible runs.</p>
       </article>
-      <article class="version">
-        <h3>v0.4.2-fix3 <span>Demo</span></h3>
-        <p>The <a href="#demo">89-second demo</a> shows the original workspace. Its statistical tests predate paired limma.</p>
+      <article class="version" id="demo">
+        <h3>v0.4.2-fix3 <span>Original demo</span></h3>
+        <div>
+          <p>The original recording shows the earlier analysis workflow. Its statistical tests predate paired limma.</p>
+          <div class="links archive">
+            <a data-film="old" href="assets/videos/Chat-RefinedTPP-Demo-89s.mp4">Play demo · 1:29</a>
+            <a data-film="old" href="assets/videos/Chat-RefinedTPP-Demo-89s.mp4#t=16">G2 · 0:16</a>
+            <a data-film="old" href="assets/videos/Chat-RefinedTPP-Demo-89s.mp4#t=73">P2 · 1:13</a>
+          </div>
+        </div>
       </article>
-      <p id="subscribe">
-        <span>Application downloads are pending. Follow the project on <a href="https://github.com/SongHaoru-max/Chat-RefinedTPP">GitHub</a> for updates.</span>
+      <div id="subscribe">
         <a class="out" href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/docs/VERSIONS.md">Full version comparison</a>
-      </p>
+        <a class="out" href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/docs/QUICKSTART.md">Installation guide</a>
+      </div>
     </section>
 
     <section id="research" aria-labelledby="research-title">
@@ -426,7 +469,7 @@
         </article>
         <article>
           <h3>Chat-RefinedTPP software</h3>
-          <p>Credit Haoru Song and report the exact version, input data source and analysis parameters. Include the release URL when available.</p>
+          <p>Cite Haoru Song, Chat-RefinedTPP and the version you used. Record the input data source, replicate mapping and analysis settings.</p>
         </article>
       </div>
     </section>
@@ -439,54 +482,117 @@
         <a href="https://github.com/SongHaoru-max/Chat-RefinedTPP/issues/new/choose">Feedback</a>
         <a href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/ACCESSIBILITY.md">Accessibility</a>
         <a href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/assets/videos/CREDITS.md">Video credits</a>
-        <a href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/LICENSING.md">Licensing</a>
+        <a href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/LICENSING.md">MIT &amp; media terms</a>
       </div>
     </div>
   </footer>
 
   <dialog id="videoDialog" aria-labelledby="videoTitle">
     <div class="dialog-bar">
-      <h2 id="videoTitle">Chat-RefinedTPP · v0.4.2-fix3 Demo</h2>
+      <h2 id="videoTitle">Chat-RefinedTPP</h2>
       <form method="dialog"><button aria-label="Close video" autofocus>×</button></form>
     </div>
-    <video id="demoVideo" controls playsinline preload="none" aria-label="Chat-RefinedTPP demo" src="assets/videos/Chat-RefinedTPP-Demo-89s.mp4"></video>
-    <p><span id="playbackStatus" role="status"></span><a href="assets/videos/Chat-RefinedTPP-Demo-89s.mp4">Open the MP4 directly</a></p>
+    <video id="demoVideo" controls playsinline preload="none"></video>
+    <p><span id="playbackStatus" role="status"></span><a id="direct" href="assets/videos/Chat-RefinedTPP-v1.0.0.mp4">Open MP4</a><a id="transcript" href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/docs/FILM.md">Read transcript</a></p>
   </dialog>
   <script>
     const dialog = document.getElementById('videoDialog');
     const video = document.getElementById('demoVideo');
-    const playbackStatus = document.getElementById('playbackStatus');
-
-    // Keep the MP4 links usable without dialog support and for opening a new tab.
+    const statusLine = document.getElementById('playbackStatus');
+    const direct = document.getElementById('direct');
+    const title = document.getElementById('videoTitle');
+    const transcript = document.getElementById('transcript');
+    let serial = 0;
+    let download, localFilm;
+    function releaseFilm() {
+      download?.abort();
+      download = null;
+      if (localFilm) URL.revokeObjectURL(localFilm);
+      localFilm = null;
+    }
     if (typeof dialog.showModal === 'function') {
-      // The Pages preview host can return the entire MP4 for a byte-range request.
-      // Use the seekable copy on the project domain there. Local previews stay local.
-      const pagesHost = 'chat-refinedtpp.pages.dev';
-      if (location.hostname === pagesHost || location.hostname.endsWith('.' + pagesHost)) {
-        video.src = new URL(video.getAttribute('src'), 'https://chat-refinedtpp.com/');
-      }
-      for (const link of document.querySelectorAll('[data-demo]')) {
+      for (const link of document.querySelectorAll('[data-film]')) {
         link.setAttribute('aria-haspopup', 'dialog');
         link.addEventListener('click', event => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
-          dialog.showModal();
-          if (video.error) video.load();
-          // Use the same start time as the link's native media fragment.
-          const chapter = link.hash.match(/^#t=(\d+)$/);
-          video.currentTime = chapter ? Number(chapter[1]) : 0;
-          video.play().catch(error => {
-            if (dialog.open && error.name === 'NotAllowedError') {
-              playbackStatus.textContent = 'Press play in the video controls. ';
+          const id = ++serial;
+          releaseFilm();
+          const legacy = link.dataset.film === 'old';
+          const start = Number(link.hash.slice(3)) || 0;
+          const source = new URL(link.href);
+          direct.href = link.href;
+          source.hash = '';
+          title.textContent = 'Chat-RefinedTPP · ' + (legacy ? 'v0.4.2-fix3 demo' : 'v1.0.0 launch film');
+          video.setAttribute('aria-label', title.textContent);
+          video.poster = legacy ? 'docs/assets/demo-preview.jpg' : 'docs/assets/launch-preview.jpg';
+          transcript.hidden = legacy;
+          statusLine.textContent = '';
+          video.replaceChildren();
+          if (!legacy) {
+            for (const [lang,label] of [['en','English'], ['zh-CN','简体中文']]) {
+              const track = document.createElement('track');
+              track.kind = 'captions';
+              track.srclang = lang;
+              track.label = label;
+              track.src = 'assets/videos/launch.' + lang + '.vtt';
+              video.append(track);
             }
-          });
+          }
+          function play() {
+            video.play().catch(error => {
+              if (serial === id && dialog.open && error.name === 'NotAllowedError') {
+                statusLine.textContent = 'Press play in the video controls. ';
+              }
+            });
+          }
+          video.onloadeddata = async () => {
+            if (serial !== id || !start || !dialog.open) return;
+            // A host that ignores byte ranges may only allow seeking to zero.
+            // Use a local copy for this chapter and free it when the dialog closes.
+            if (!localFilm && source.origin === location.origin &&
+                (!video.seekable.length || video.seekable.end(video.seekable.length - 1) < start)) {
+              video.pause();
+              statusLine.textContent = 'Loading chapter… ';
+              const controller = download = new AbortController();
+              try {
+                const response = await fetch(source.href, {signal: controller.signal});
+                if (!response.ok) throw new Error('Video unavailable');
+                const data = await response.blob();
+                if (serial !== id || !dialog.open) return;
+                localFilm = URL.createObjectURL(data);
+                video.src = localFilm;
+                play();
+                return;
+              } catch (error) {
+                if (serial === id && dialog.open) {
+                  statusLine.textContent = 'Chapter unavailable. Playing from the beginning. ';
+                  play();
+                }
+                return;
+              }
+            }
+            statusLine.textContent = '';
+            video.currentTime = start;
+          };
+          video.onerror = () => {
+            if (serial === id) statusLine.textContent = 'Unable to load the film. ';
+          };
+          dialog.showModal();
+          video.src = source.href;
+          play();
         });
       }
-      video.addEventListener('playing', () => { playbackStatus.textContent = ''; });
-      video.addEventListener('error', () => { playbackStatus.textContent = 'The video could not load. '; });
       dialog.addEventListener('close', () => {
+        if (dialog.open) return;
+        serial++;
+        video.onloadeddata = video.onerror = null;
         video.pause();
-        playbackStatus.textContent = '';
+        video.removeAttribute('src');
+        video.replaceChildren();
+        video.load();
+        releaseFilm();
+        statusLine.textContent = '';
       });
     }
   </script>
