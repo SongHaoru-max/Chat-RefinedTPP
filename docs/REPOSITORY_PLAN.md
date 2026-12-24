@@ -1,6 +1,6 @@
 # Repository structure and publication plan
 
-**Planning document.** No application source, installation archive, real dataset or version tag is published by this documentation change. The current website remains at the repository root.
+**Planning document.** No application source, installation archive, real dataset or version tag is published by this documentation change. Cloudflare Pages publishes `website/` using the root `wrangler.toml`.
 
 ## Current public content
 
@@ -8,7 +8,8 @@
 | --- | --- |
 | `README.md` | Platform introduction and current distribution status |
 | `docs/` | Version notes, usage documentation, architecture and publication planning |
-| `index.html` | Static project website deployed by Cloudflare Pages |
+| `website/` | Deployed homepage, poster, 404 page and demo |
+| `index.html` | Transitional copy for the deployment switch |
 | `assets/videos/` | Promotional video, permission policy and credits |
 | `.github/` | Issue forms and pull-request template |
 | Root community and license files | Contribution, conduct, security, accessibility and scoped licensing |
@@ -22,7 +23,7 @@ The following paths are proposed future locations, not links to existing source.
 | `README.md` | Main platform entry, supported versions and download links | Updated now |
 | `docs/` | Usage, pipeline details, architecture and release notes | Documentation now; expand with source publication |
 | `docs/assets/` | Approved architecture diagrams and redacted screenshots | After illustration review |
-| `website/` | Website `index.html`, site-only assets and deployment notes | Separate migration before source publication |
+| `website/` | Website `index.html`, site-only assets and deployment notes | Isolated before source publication |
 | `backend/` | FastAPI service, Agent tools, state, jobs and reports | Withheld until source publication is authorized |
 | `frontend/` | React source, package metadata and frontend build instructions | Withheld until source publication is authorized |
 | `pipelines/native/p2/`, `pipelines/native/g2/` | Modular scientific stages | Withheld until source publication is authorized |
@@ -43,12 +44,12 @@ Do not rename v0.5.0 to v1.0.0 merely to match an old roadmap. Any later version
 
 1. **Documentation:** review this README, version roles, input contracts and repository plan; request Codex review and obtain maintainer merge authorization.
 2. **Figures:** add approved architecture/pipeline illustrations and version-labelled screenshots. Keep pending assets out of README image links.
-3. **Website isolation:** move only the current website and its assets into `website/` in a dedicated migration. Update site-relative links, license/credit references and the Cloudflare Pages build root/output configuration to publish only that directory. Verify preview, custom domains, video playback and production routes. Do this before adding application files.
+3. **Website isolation:** preview `website/` using the [website guide](WEBSITE.md). Check the home page, custom domain, poster, video playback, chapters and 404 response for `/README.md`. Retire the transitional root homepage and video after confirming the switch.
 4. **Publication audit:** confirm application licensing and dependency notices; inspect configuration examples, package contents, data and diagnostics for material not intended for publication. The current ZIPs include source, so uploading them is also a source publication decision.
 5. **Source and version records:** import the approved source tree, preserve original pipeline provenance, run appropriate regression/build checks and create tags that identify the actual corresponding source. Publish application archives/checksums only when separately authorized.
 6. **Availability:** synchronize README, version notes, website download controls and release records. An accepted version becomes publicly downloadable only after its actual asset exists and has been checked.
 
-Until step 3 is complete, keep the current Cloudflare configuration and site paths unchanged. A root-directory static deployment must not be assumed to protect newly added application files.
+Keep the Pages output limited to `website/` for every subsequent deployment. Verify isolation on the production domain before adding application files.
 
 ## Examples and scientific records
 

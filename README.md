@@ -102,7 +102,7 @@ The public website is a project and documentation site, not a hosted analysis se
 
 ## 📁 Repository and documentation
 
-The repository is being prepared to host the platform in a later, separately reviewed publication. It currently contains `index.html`, demonstration assets, documentation and community files. The [repository plan](docs/REPOSITORY_PLAN.md) preserves the application's existing module layout, isolates future website deployment and uses version tags rather than duplicate version folders.
+The repository is being prepared to host the platform in a later, separately reviewed publication. The [website](docs/WEBSITE.md) is served from `website/`. The root homepage and video remain available during the transition. The [repository plan](docs/REPOSITORY_PLAN.md) preserves the application's existing module layout, keeps the website separate and uses version tags rather than duplicate version folders.
 
 - [Documentation index](docs/README.md)
 - [Versions and changes](docs/VERSIONS.md)
