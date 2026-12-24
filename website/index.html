@@ -112,13 +112,14 @@
     .chapter b { margin-left: auto; font: 600 .93rem var(--mono); color: var(--blue); }
     .hero .v { font-size: .95em; margin-left: .6rem; color: #d3edff; letter-spacing: .02em; text-transform: none; padding: .18rem .48rem; border: 1px solid #a0d5ff80; border-radius: .4rem; }
     .movie-links, dialog p { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: .6rem 1.15rem; }
+    .film .caption-help { margin: .45rem 0 .75rem; color: var(--muted); font-size: .86rem; line-height: 1.55; }
     .movie-links { margin-top: 1.4rem; font-size: .94rem; color: #94a8c2; }
     .movie-links a { color: #3b5677; text-decoration-color: #9ab2cf; }
     .movie-links a:hover { color: var(--blue); }
     .chapter { padding-block: .82rem; }
     .chapter:nth-of-type(2) b { color: #007572; }
     .chapter:first-of-type b { color: var(--blue); }
-    .chapter:last-child b { color: #6640a2; }
+    .chapter:last-of-type b { color: #6640a2; }
     .preview { border: 1px solid #dfebfc; }
     #download { display: grid; grid-template-columns: 1fr 16rem; gap: 6%; align-items: center; margin-bottom: 2.45rem; }
     #download h2 { font-size: clamp(1.95rem, 3.6vw, 3rem); margin: .6rem 0 1rem; }
@@ -337,6 +338,7 @@
         <a class="chapter" data-film="new" href="assets/videos/Chat-RefinedTPP-v1.0.0.mp4#t=76.6">
           <small><span class="play" aria-hidden="true"></span>1:17</small>Review an AI draft before export<b>Report</b>
         </a>
+        <p class="caption-help">Choose <strong>CC</strong> or <strong>⋮ → Captions</strong> in the player.<br><span lang="zh-CN">点 <strong>CC</strong> 或 <strong>⋮ → 字幕</strong>，选择「简体中文」。</span></p>
       </div>
     </section>
     <div class="wrap movie-links"><a href="#demo">Original demo · v0.4.2-fix3</a><span aria-hidden="true">/</span><a href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/docs/FILM.md">Film transcript</a></div>
