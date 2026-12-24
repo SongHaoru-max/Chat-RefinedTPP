@@ -34,10 +34,21 @@ def design_report(branch, config, files):
                 continue
             info=inspect_csv(branch,path,slot)
             columns=list(dict.fromkeys(c for sample in info['samples'] for c in sample['channels'].values()))
+            # The UI's raw-row totals still describe every detected sample.
+            # Only the selected G2 block can prevent a run for missing data.
+            mapping = getattr(config, slot + '_samples')
+            selected = columns
+            if branch == 'G2':
+                name = 'control' if slot == 'protein' else config.glycosite_group
+                selected = [col for sample in info['samples'] if mapping.get(sample['id']) == name
+                            for col in sample['channels'].values()]
+            selected_complete = 0
+            positive_seen = set()
             stats={c:{'missing':0,'non_numeric':0,'non_finite':0,'non_positive':0} for c in columns}
             total=complete=0
             for chunk in pd.read_csv(path,chunksize=10000,usecols=columns,dtype=str):
                 total+=len(chunk); valid=np.ones(len(chunk),dtype=bool)
+                selected_valid = np.ones(len(chunk), dtype=bool)
                 for col in columns:
                     raw=chunk[col]; numeric=pd.to_numeric(raw,errors='coerce')
                     missing=raw.isna()|raw.fillna('').str.strip().eq('')
@@ -47,12 +58,29 @@ def design_report(branch, config, files):
                     stats[col]['non_numeric']+=int(non_numeric.sum())
                     stats[col]['non_finite']+=int((~finite&numeric.notna()).sum())
                     stats[col]['non_positive']+=int((numeric<=0).sum())
-                    valid &= finite & (numeric.to_numpy(dtype=float)>0)
+                    positive = finite & (numeric.to_numpy(dtype=float) > 0)
+                    valid &= positive
+                    if col in selected:
+                        selected_valid &= positive
+                        if positive.any():
+                            positive_seen.add(col)
+                selected_complete += int(selected_valid.sum())
                 complete+=int(valid.sum())
             report['files'][slot]={**info,'rows':total,'complete_positive_reporter_rows':complete,'channels':stats,
                 'sample_mapping':getattr(config,slot+'_samples')}
-            if total==0 or complete==0: report['errors'].append(f'{slot}: no rows with complete positive reporter values.')
-            elif complete<total: report['warnings'].append(f'{slot}: {total-complete}/{total} rows have incomplete, nonnumeric, nonfinite or nonpositive reporters; original pipeline QC determines retention.')
+            if branch == 'G2' and slot == 'peptide':
+                # Site Groups sum evidence before completeness is assessed.
+                # Complementary peptides can cover all six channels together.
+                absent = [c for c in selected if c not in positive_seen]
+                if not total or absent:
+                    report['errors'].append(f'{slot}: selected group {name} lacks positive measurements in {absent}.')
+                elif not selected_complete:
+                    report['warnings'].append(f'{slot}: no complete raw row in {name}. Completeness is checked after Site Group aggregation.')
+            elif total == 0 or selected_complete == 0:
+                scope = ' in control' if branch == 'G2' else ''
+                report['errors'].append(f'{slot}: no rows with complete positive reporter values{scope}.')
+            if complete < total and total:
+                report['warnings'].append(f'{slot}: {total-complete}/{total} rows have incomplete, nonnumeric, nonfinite or nonpositive reporters; original pipeline QC determines retention.')
         except Exception as exc: report['errors'].append(f'{slot}: {exc}')
     if branch=='G2' and 'fasta' in files and 'peptide' in files:
         try:

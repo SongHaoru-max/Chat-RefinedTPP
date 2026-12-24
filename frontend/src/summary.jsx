@@ -82,7 +82,7 @@ export function ResultSummary({ run, api, branch, open, book, report }) {
                   <th>{g ? "Reference" : "Condition"}</th>
                   <th>Mean ΔRm</th>
                   <th>
-                    {items.some((r) => /bh|fdr/i.test(r.metric))
+                    {rows.some((r) => /bh|fdr/i.test(r.metric))
                       ? "FDR"
                       : "Nominal P"}
                   </th>

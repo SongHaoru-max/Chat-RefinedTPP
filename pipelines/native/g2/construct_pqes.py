@@ -77,9 +77,10 @@ def execute(state, config, inputs, output_dir):
             plt.title('Quantified Protein Quantitative Entities (PQEs)')
             plt.savefig(os.path.join(state.figures_dir, '01_pqe_quantification_overlap.tiff'), dpi=300)
             plt.close()
+        elif from_contents is None or UpSet is None:
+            import warnings
+            warnings.warn('Optional G2 overlap plot skipped: install upsetplot for more than three protein samples.', RuntimeWarning)
         else:
-            if from_contents is None or UpSet is None:
-                raise ImportError('upsetplot is required when more than three samples are present. Install it with: pip install upsetplot')
             state.upset_data = from_contents(state.per_sample_sets)
             plt.figure(figsize=(8, 6))
             UpSet(state.upset_data, show_counts=True).plot()

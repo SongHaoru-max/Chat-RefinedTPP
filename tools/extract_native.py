@@ -58,6 +58,31 @@ class Native(ast.NodeTransformer):
             if fn=='build_output_dirs':return ast.parse('build_output_dirs(str(output_dir))',mode='eval').body
         return self.generic_visit(n)
 
+def adapt_g2_stage(label, body):
+    """Keep the original reference intact while adapting I/O and optional plots."""
+    if label == 'map_peptides':
+        reads = [node for stmt in body for node in ast.walk(stmt)
+                 if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                 and node.func.id == 'open' and node.args
+                 and isinstance(node.args[0], ast.Name) and node.args[0].id == 'fasta_file']
+        read, = reads
+        codec, = [kw for kw in read.keywords if kw.arg == 'encoding']
+        codec.value = ast.Constant('utf-8-sig')
+    if label == 'construct_pqes':
+        # Guard only the optional overlap plot. Never skip the following PQE QC.
+        parent, = [n for stmt in body for n in ast.walk(stmt) if isinstance(n, ast.If)
+                   and n.orelse and isinstance(n.orelse[0], ast.If)
+                   and ast.unparse(n.orelse[0].test) == 'from_contents is None or UpSet is None']
+        guard, *plot = parent.orelse
+        if len(guard.body) != 1 or not isinstance(guard.body[0], ast.Raise) or not plot:
+            raise ValueError('Unexpected G2 overlap plot in reference')
+        guard.body = ast.parse(
+            "import warnings\nwarnings.warn('Optional G2 overlap plot skipped: install upsetplot for more than three protein samples.', RuntimeWarning)"
+        ).body
+        guard.orelse = plot
+        parent.orelse = [guard]
+
+
 def write_utf8(path, text):
     path.write_text(text, encoding='utf-8', newline='\n')
 
@@ -93,6 +118,8 @@ def main():
     write_utf8(folder/'plotting.py', '"""Reference QC plotting helpers. Publication restyling lives in backend.figures."""\nfrom .science import *\n'+ast.unparse(ast.Module(plotting,[]))+'\n')
     entries=[]
     for label,(title,body) in zip(labels,groups,strict=True):
+        if branch == 'G2':
+            adapt_g2_stage(label, body)
         body=[v for n in body if (v:=Native(names).visit(n)) is not None]
         fn=ast.FunctionDef(name='execute',args=ast.arguments(posonlyargs=[],args=[ast.arg(x) for x in ('state','config','inputs','output_dir')],kwonlyargs=[],kw_defaults=[],defaults=[]),body=body,decorator_list=[])
         module=ast.fix_missing_locations(ast.Module([fn],[]))

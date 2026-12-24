@@ -37,7 +37,7 @@ class AnalysisConfig(BaseModel):
     @classmethod
     def safe_names(cls, values):
         if len(values) > 30:
-            raise ValueError('At most 30 sample blocks are supported in this local alpha.')
+            raise ValueError('At most 30 sample blocks are supported in this version.')
         cleaned = {}
         for key, value in values.items():
             value = value.strip()
