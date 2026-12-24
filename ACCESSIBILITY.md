@@ -10,7 +10,7 @@ The website includes a skip link, responsive layouts, visible focus styling and 
 
 ## Known limitations
 
-The current 89-second promotional video has no dedicated caption track or accompanying transcript. Browser, operating system and assistive technology combinations have not all been tested.
+The v1.0.0 launch film has optional English and Simplified Chinese caption tracks and a [transcript](docs/FILM.md). The original 89-second demo has no dedicated caption track or transcript. Browser, operating system and assistive technology combinations have not all been tested.
 
 ## Report a barrier
 

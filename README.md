@@ -16,7 +16,7 @@ Compare thermal shifts in proteins and N-glycosite groups. Connect results to pa
 
 **Principal Developer & Maintainer: Haoru Song (宋昊儒)**
 
-[Website](https://chat-refinedtpp.com/) · [Original demo](https://chat-refinedtpp.com/#demo) · [Documentation](docs/README.md) · [Feedback](https://github.com/SongHaoru-max/Chat-RefinedTPP/issues/new/choose)
+[Website](https://chat-refinedtpp.com/) · [Launch film](https://chat-refinedtpp.com/#film) · [Original demo](https://chat-refinedtpp.com/#demo) · [Documentation](docs/README.md) · [Feedback](https://github.com/SongHaoru-max/Chat-RefinedTPP/issues/new/choose)
 
 </div>
 
@@ -26,7 +26,9 @@ Chat-RefinedTPP runs TMT-based Refined-TPP analysis on your computer. You map sa
 
 **Availability** · The application source is included here. The packaged download is pending release verification.
 
-[What changed since the demo](docs/VERSIONS.md)
+[![EGFR N361 in the 90-second launch film](website/docs/assets/launch-preview.jpg)](https://chat-refinedtpp.com/#film)
+
+**[Watch the launch film](https://chat-refinedtpp.com/#film)** · [English and Chinese transcript](docs/FILM.md) · [What changed since the demo](docs/VERSIONS.md)
 
 ## Choose a workflow
 
