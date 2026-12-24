@@ -6,7 +6,7 @@ Chat-RefinedTPP is developed and maintained by Haoru Song (宋昊儒). Contribut
 
 The public repository currently contains the static website, demonstration video and platform documentation. Documentation describes the accepted v0.5.0 and retained v0.4.2-fix3 Demo; application source and installation ZIPs are withheld. Both supplied ZIPs contain source, so do not upload them as a workaround for the source-publication boundary. Keep proposals aligned with the files and features available here. Discuss substantial additions in an issue before implementation.
 
-Follow [version notes](docs/VERSIONS.md) and the [repository plan](docs/REPOSITORY_PLAN.md). Future platform source should preserve its existing backend/frontend/pipeline structure and use tags for versions. The website must be isolated into its own deployment directory before application files are added. This is a future migration, not a directory change in the current checkout.
+Follow [version notes](docs/VERSIONS.md) and the [repository plan](docs/REPOSITORY_PLAN.md). Future platform source should preserve its existing backend/frontend/pipeline structure and use tags for versions. Edit the site in `website/` and follow the [website guide](docs/WEBSITE.md). Keep the temporary root copies unchanged during the switch.
 
 Describe reproducible bugs using the bug report form. Use the feature request form for suggestions, documentation improvements and accessibility concerns. Chinese and English reports are welcome.
 
