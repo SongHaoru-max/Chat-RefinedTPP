@@ -1,0 +1,35 @@
+{
+  "build": "0.5.0-limma",
+  "based_on": "0.5.0",
+  "status": "local validation build",
+  "tested_runtime": {
+    "os": "Linux x86_64",
+    "python": "3.12.16",
+    "R": "4.5.0",
+    "limma": "3.62.2",
+    "node": "24.24.0"
+  },
+  "checks": {
+    "baseline_suite_including_updated_parity": {
+      "passed": 76,
+      "skipped": 2,
+      "skips": "Second Python interpreter not configured"
+    },
+    "additional_limma_tests": {
+      "passed": 7,
+      "covers": "signed upper tail, matched block invariance, invalid data and missing runtime, wide evidence, limma and pre-limma report regeneration"
+    },
+    "ide_vs_native": "Passed on skewed and non-skewed synthetic inputs for both branches. Also compared all 19 P2 and 17 G2 CSV tables from local test inputs in nominal P mode. rtol=atol=1e-12.",
+    "independent_g2_check": "One-sample limma on paired differences vs blocked normalized-Rm fit, equal coefficients and right-tailed p at absolute tolerance 1e-12. BH checked on all tested Site Groups. Top-25 ordering checked against the final significant rows.",
+    "backend": "Local account, multipart upload, run review, isolated execution, publication figures, factual reports, sign-in and ZIP download exercised for both branches. Checked evidence hashes and image references. No user data from these tests included.",
+    "frontend": "Vite production build and jsdom interaction regression passed, including Learn, chat history, review and report history.",
+    "installation": "Fresh Python venv setup and offline doctor passed on Linux in a directory containing Chinese characters and spaces. Explicit RSCRIPT in .env was used."
+  },
+  "unverified": [
+    "Native Windows and macOS installation",
+    "Real provider API calls",
+    "Other Python or R/limma versions",
+    "Browser pixel-level review"
+  ],
+  "historical": "Versioned records for plain v0.5.0 and earlier builds describe those builds only."
+}

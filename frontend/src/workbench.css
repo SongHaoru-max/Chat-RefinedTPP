@@ -1,0 +1,800 @@
+/* v0.5 layout and typography live in style.css. Keep additions local. */
+.workspace dialog:has(.sx, .wb-services, .wb-summary, .wb-builder) {
+  --ink: #1c354b;
+  --muted: #536c80;
+  --rule: #d8e2ea;
+  --action: #115484;
+  color: var(--ink);
+  background: white;
+}
+.workspace dialog:has(.wb-summary) {
+  width: min(970px, 96vw);
+}
+.workspace
+  :is(.wb-builder, .wb-services, .wb-summary)
+  :is(button, input, select, textarea) {
+  background: white;
+  border: 1px solid #bfd0de;
+  color: #154768;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.workspace :is(.wb-builder, .wb-services, .wb-summary) button:hover {
+  background: #eef6fb;
+  border-color: #5292b9;
+}
+.workspace :is(.wb-builder, .wb-services, .wb-summary) button.wb-primary {
+  background: #115884;
+  color: white;
+}
+.workspace .sx :is(h2, h3) {
+  font-family: Manrope, Arial, sans-serif;
+  letter-spacing: -0.25px;
+}
+.workspace .sx :is(button, input, select) {
+  border-radius: 5px;
+  letter-spacing: 0;
+}
+.workspace .run-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin: 12px 0 16px;
+}
+.workspace .run-shortcuts button {
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  color: #c5dfff;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.workspace .run-shortcuts button:hover {
+  text-decoration: underline;
+  color: white;
+}
+.workspace .run-shortcuts button:first-child {
+  color: #fff;
+  font-weight: 600;
+}
+.workspace .wb-preferences {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #dce4ef;
+  font-size: 12px;
+}
+.workspace .wb-preferences :is(select, button) {
+  background: #f5f8fc;
+  color: #23364f;
+  border: 1px solid #c4d2e1;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.workspace .wb-preferences select {
+  display: inline-block;
+  margin-left: 5px;
+  width: auto;
+}
+.workspace .wb-previous {
+  padding: 6px 0;
+  font-size: 12px;
+  color: #c6d8ee;
+}
+.workspace .wb-previous summary {
+  cursor: pointer;
+}
+.workspace .wb-attachment {
+  color: #23364f;
+  border-radius: 9px;
+}
+.workspace .wb-attachment button {
+  color: #23364f;
+  background: #e1eff9;
+}
+.workspace .wb-attachment label {
+  display: block;
+  font-size: 12px;
+  color: #284b69;
+}
+.workspace .wb-attachment input[type="checkbox"] {
+  width: auto;
+  vertical-align: middle;
+}
+.workspace .wb-toolrow,
+.wb-actions,
+.wb-refs,
+.wb-display,
+.wb-filters,
+.wb-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.workspace .wb-builder input[type="checkbox"],
+.workspace .sx input[type="checkbox"] {
+  display: inline-block;
+  appearance: auto;
+  width: 15px;
+  height: 15px;
+  margin: 0 6px 0 0;
+  vertical-align: middle;
+  accent-color: #146b92;
+  flex: none;
+}
+.wb-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: #f5f9fb;
+  padding: 14px 0;
+}
+.wb-metrics > div {
+  display: flex;
+  flex-direction: column;
+  padding: 0 18px;
+  border-left: 1px solid #d8e4ef;
+  font-size: 13px;
+  color: #47647b;
+}
+.wb-metrics > div:first-child {
+  border-left: 0;
+}
+.wb-metrics b {
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #143952;
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
+}
+.wb-metrics > div:last-child b {
+  color: #057260;
+}
+.workspace .wb-summary > .wb-toolrow {
+  margin: 22px 0 14px;
+}
+.workspace .wb-summary .wb-toolrow h3 {
+  margin: 0 auto 0 0;
+  font-size: 18px;
+}
+.wb-filters {
+  flex-wrap: nowrap;
+  margin-bottom: 12px;
+}
+.wb-filters input {
+  flex: 1;
+}
+.wb-filters select {
+  width: auto;
+}
+.wb-scroll {
+  overflow: auto;
+  max-width: 100%;
+}
+.workspace .wb-scroll table {
+  min-width: 100%;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #233c53;
+  font-variant-numeric: tabular-nums;
+}
+.workspace .wb-scroll :is(td, th) {
+  text-align: left;
+  padding: 10px 9px;
+  border: 0;
+  border-bottom: 1px solid #e2eaf0;
+  white-space: nowrap;
+  font-family: inherit;
+  background: transparent;
+  color: inherit;
+}
+.workspace .wb-scroll th {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b657c;
+  background: #edf3f8;
+}
+.workspace .wb-summary .wb-scroll tr {
+  cursor: pointer;
+}
+.workspace .wb-scroll tr:is(.current, :hover) {
+  background: #eff8fb;
+}
+.workspace .wb-scroll button,
+.workspace .wb-foot button {
+  background: transparent;
+  color: #065e99;
+  border: none;
+  padding: 0;
+  font-weight: 600;
+}
+.workspace .wb-scroll .positive {
+  color: #087668;
+}
+.workspace .wb-scroll .negative {
+  color: #944821;
+}
+.wb-foot {
+  font-size: 12px;
+  justify-content: space-between;
+  margin: 13px 0 20px;
+  color: var(--muted);
+}
+.wb-activity strong {
+  float: right;
+  color: #445b70;
+  font-size: 12px;
+  font-weight: 600;
+  max-width: 58%;
+  overflow-wrap: anywhere;
+}
+.wb-activity.is-live strong {
+  color: #1964b5;
+}
+.wb-activity.is-done strong {
+  color: #087465;
+}
+.wb-activity.is-error strong {
+  color: #a83727;
+}
+.workspace .wb-attachment {
+  margin: 5px 14px 10px;
+  padding: 10px;
+  background: #eef6fa;
+  font-size: 13px;
+  overflow: auto;
+  max-height: 165px;
+  border-left: 3px solid #086a80;
+}
+.workspace .wb-attachment button {
+  float: right;
+  padding: 3px 8px;
+}
+.wb-attachment small {
+  display: block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.workspace dialog:has(.sx) {
+  width: min(1510px, 96vw);
+}
+.workspace .sx {
+  height: min(930px, 85dvh);
+  font-size: 14px;
+}
+.workspace .sx .sx-results button,
+.workspace .sx :is(input, select, button, small) {
+  font-size: 13px;
+}
+.workspace .sx .sx-list {
+  background: #f1f6fa;
+}
+.workspace .sx .sx-site {
+  font-weight: 600;
+}
+.workspace .sx .sx-primary {
+  background: #105a85;
+}
+.workspace .sx .sx-viewport {
+  height: clamp(290px, 38vh, 500px);
+}
+.workspace .sx .sx-tools {
+  gap: 6px;
+  margin: 9px 0;
+}
+.workspace .sx .wb-display {
+  border-top: 1px solid #dbe6ee;
+  padding: 8px 0;
+  gap: 8px;
+}
+.workspace .sx .wb-display label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.workspace .sx .wb-display select {
+  width: auto;
+  padding: 4px;
+}
+.workspace .sx .wb-display button {
+  font-size: 12px;
+  margin-left: auto;
+}
+.workspace .sx .wb-view.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: #fff;
+  padding: 20px;
+  overflow: auto;
+}
+.workspace .sx .wb-view.is-full .sx-viewport {
+  height: calc(100dvh - 215px);
+}
+.workspace .sx .wb-refs {
+  margin: 10px 0;
+  font-size: 13px;
+}
+.workspace .sx .wb-refs button {
+  padding: 4px 7px;
+}
+.workspace .sx .wb-abstract div {
+  margin-top: 8px;
+  white-space: pre-line;
+  line-height: 1.6;
+  font-size: 14px;
+  color: #28445d;
+}
+.workspace .sx .wb-p2 {
+  grid-template-columns: minmax(260px, 2fr) minmax(320px, 3fr);
+}
+.workspace .sx .wb-p2 .sx-center p {
+  margin: 10px 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.workspace .sx .wb-p2 table {
+  margin-bottom: 14px;
+}
+.workspace .sx .wb-p2 .sx-pub article {
+  font-size: 14px;
+}
+.workspace .sx .wb-p2 .sx-pub article > a {
+  font-size: 15px;
+}
+.workspace .wb-services section {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.wb-services b {
+  float: right;
+}
+.wb-services .ok {
+  color: #116753;
+}
+.wb-services .fault {
+  color: #ae4a2e;
+}
+.workspace dialog:has(.wb-builder) {
+  width: min(1410px, 96vw);
+  max-height: 95dvh;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+}
+.workspace dialog:has(.wb-builder) .dialog-top {
+  margin: 0;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.wb-builder > .wb-toolrow {
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+}
+.wb-builder > .wb-toolrow span {
+  margin-right: auto;
+  color: #325b6c;
+}
+.wb-columns {
+  display: grid;
+  grid-template-columns: 335px minmax(0, 1fr);
+  height: calc(94dvh - 130px);
+}
+.wb-editor,
+.wb-preview {
+  overflow: auto;
+  padding: 18px;
+}
+.wb-editor {
+  border-right: 1px solid var(--rule);
+  padding-bottom: 50px;
+}
+.workspace .wb-editor label {
+  display: block;
+  color: #274667;
+  font-size: 13px;
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.workspace .wb-editor :is(input:not([type="checkbox"]), textarea, select) {
+  margin: 4px 0 0;
+  width: 100%;
+  padding: 7px;
+}
+.workspace .wb-editor h3 {
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+  margin: 17px 0 10px;
+  padding: 14px 0 0;
+}
+.workspace .wb-editor article {
+  border-left: 2px solid #21817b;
+  margin-top: 12px;
+  padding-left: 12px;
+}
+.workspace .wb-editor .wb-choice {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 3px 0;
+}
+.workspace .wb-choice label {
+  flex: 1;
+  margin: 0;
+}
+.workspace .wb-editor button {
+  padding: 5px 9px;
+}
+.workspace .wb-editor small {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+  overflow-wrap: anywhere;
+}
+.wb-preview {
+  background: #eaf0f5;
+}
+.wb-preview .wb-paper {
+  border: 1px solid #d5e0e8;
+}
+@media (max-width: 970px) {
+  .workspace .sx .wb-p2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace .wb-columns {
+    grid-template-columns: 275px minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .workspace .wb-metrics > div {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+  .workspace .wb-metrics b {
+    font-size: 19px;
+  }
+  .workspace .sx {
+    display: block;
+    height: 80dvh;
+    overflow: auto;
+  }
+  .workspace .sx .sx-list {
+    max-height: 260px;
+  }
+  .workspace .sx .wb-p2 {
+    display: block;
+  }
+  .workspace .sx .sx-row {
+    flex-wrap: wrap;
+  }
+  .workspace .wb-columns {
+    display: block;
+    overflow: auto;
+    height: calc(94dvh - 160px);
+  }
+  .wb-preview,
+  .wb-editor {
+    overflow: visible;
+    padding: 10px;
+  }
+  .wb-preview .wb-paper {
+    padding: 16px;
+  }
+  .wb-actions {
+    margin-top: 8px;
+  }
+}
+.wb-paper {
+  margin: auto;
+  max-width: 920px;
+  padding: 34px;
+  color: #192e40;
+  background: white;
+  font:
+    15px/1.6 "DM Sans",
+    Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.wb-paper h1,
+.wb-paper h2,
+.wb-paper h3 {
+  font-family: Manrope, Arial, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.25;
+  margin: 0 0 12px;
+  break-after: avoid;
+}
+.wb-paper h1 {
+  font-size: 30px;
+  margin-top: 12px;
+}
+.wb-paper h2 {
+  font-size: 19px;
+  color: #114f78;
+  border-top: 1px solid #ccdae4;
+  padding-top: 16px;
+  margin-top: 25px;
+}
+.wb-paper h3 {
+  font-size: 17px;
+  margin-top: 20px;
+}
+.wb-paper article {
+  break-inside: avoid;
+}
+.wb-paper p {
+  margin: 8px 0;
+  white-space: pre-wrap;
+  line-height: 1.55;
+  color: #243e54;
+}
+.wb-paper small {
+  display: block;
+  color: #516a7d;
+  font:
+    13px/1.5 Arial,
+    sans-serif;
+}
+.wb-paper b {
+  color: #086667;
+}
+.wb-paper img {
+  max-width: 100%;
+  max-height: 480px;
+  display: block;
+  margin: 14px auto;
+  object-fit: contain;
+}
+.wb-paper figure {
+  margin: 15px 0;
+  break-inside: avoid;
+}
+.wb-paper a {
+  color: #07579c;
+  text-decoration: underline;
+}
+.wb-paper .wb-line {
+  border-left: 3px solid #0d897c;
+  background: #f0f7f8;
+  padding: 8px 14px;
+}
+.wb-paper ol {
+  padding-left: 20px;
+}
+.wb-paper li {
+  margin: 14px 0;
+}
+.wb-paper pre {
+  white-space: pre-wrap;
+  font: 12px/1.65 monospace;
+  overflow-wrap: anywhere;
+}
+.workspace .wb-preview .wb-paper p {
+  font-size: 14px;
+}
+.workspace[data-font="arial"],
+.workspace[data-font="arial"]
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    button,
+    label,
+    summary,
+    p,
+    textarea,
+    input,
+    select,
+    small,
+    .message,
+    .sx,
+    .sx h2,
+    .sx h3,
+    .sx-tag
+  ) {
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+}
+.workspace[data-font="arial"] .sx :is(h2, h3) {
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+}
+/* Preserve a nonzero drawing buffer while a retained explorer is inert. */
+.workspace dialog:not([open]):has(.sx) {
+  display: block;
+  position: fixed;
+  visibility: hidden;
+  pointer-events: none;
+  inset: 0;
+  margin: auto;
+  z-index: -1;
+}
+.workspace .sx .wb-p2 .current td:first-child {
+  border-left: 3px solid #146993;
+}
+.workspace .sx .wb-p2 .wb-scroll .current td {
+  background: #e6f1fb;
+}
+.workspace .sx .wb-p2 .wb-scroll button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+  color: #085981;
+  text-align: left;
+}
+.workspace .sx .wb-p2 .wb-scroll button:hover {
+  text-decoration: underline;
+}
+.workspace .wb-refs {
+  margin-bottom: 5px;
+}
+
+.workspace .wb-summary .wb-filters input {
+  min-width: 0;
+}
+.workspace .wb-summary .wb-scroll button,
+.workspace .wb-summary .wb-foot button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0b5f93;
+}
+
+/* Report drafting stays inside the existing custom-report dialog. */
+.workspace .wb-builder .wa-field {
+  margin: -3px 0 10px;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+}
+.workspace .wb-builder .wa-field label {
+  width: 100%;
+  margin: 0;
+}
+.workspace .wb-builder .wa-link {
+  color: #126384;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  padding: 4px 0;
+}
+.workspace .wb-builder .wa-link:hover {
+  text-decoration: underline;
+}
+.workspace .wb-builder .wa-panel p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #294966;
+  overflow-wrap: anywhere;
+}
+.workspace .wb-builder .wa-panel .wb-editor {
+  background: #fff;
+}
+.workspace .wb-builder .wa-panel .wb-editor button {
+  width: 100%;
+  padding: 9px;
+}
+.workspace .wb-builder .wa-panel .wb-editor label.wa-check,
+.workspace .wb-builder .wa-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0;
+  color: #1e4058;
+  font-size: 14px;
+}
+.workspace .wb-builder .wa-kicker {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 20px 0 12px;
+  padding-top: 16px;
+  border-top: 1px solid #d8e2ea;
+  color: #18395b;
+}
+.workspace .wb-builder .wa-kicker:first-child {
+  border: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+.workspace .wb-builder .wa-panel .wb-paper h1 {
+  font-size: 25px;
+}
+.workspace .wa-panel .wb-paper details {
+  margin-top: 15px;
+  cursor: pointer;
+}
+.workspace .wb-builder .wa-proposal textarea {
+  width: 100%;
+  resize: vertical;
+  line-height: 1.55;
+  padding: 10px;
+  font-size: 15px;
+}
+.workspace .wb-builder .wa-proposal small {
+  overflow-wrap: anywhere;
+}
+.workspace .wb-builder .wa-json {
+  max-height: 42dvh;
+  overflow: auto;
+  white-space: pre-wrap;
+  padding: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  background: #f5f8fb;
+}
+.workspace .wb-builder [role="alert"] {
+  color: #913d18;
+  background: #fff4eb;
+  padding: 9px 12px;
+  overflow-wrap: anywhere;
+}
+.workspace .wb-builder .wa-pending {
+  font-weight: 600;
+  color: #116b69;
+}
+.workspace .wb-builder .wb-comment {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border-left: 3px solid #246a88;
+  background: #f5f9fc;
+  overflow-wrap: anywhere;
+}
+.workspace dialog:has(.wb-builder) .wb-builder {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(94dvh - 64px);
+  min-height: 0;
+}
+.workspace .wb-builder .wb-columns {
+  min-height: 0;
+}
+.workspace .wb-builder .wb-toolrow {
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  .workspace .wb-builder .wb-toolrow {
+    gap: 6px;
+    padding: 9px 10px;
+  }
+  .workspace .wb-builder .wb-toolrow button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .workspace .wb-builder .wb-toolrow span {
+    flex-basis: 100%;
+    font-size: 12px;
+  }
+  .workspace .wb-builder .wa-panel .wb-paper {
+    padding: 16px;
+  }
+}
+
+.workspace .wb-builder .wa-evidence article {
+  border-left: 3px solid #168078;
+  background: #f2f8fa;
+  padding: 10px 14px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.workspace .wb-builder .wa-evidence article p {
+  margin: 5px 0;
+}
+.workspace .wb-builder .wa-evidence article small {
+  display: block;
+  margin-top: 4px;
+}

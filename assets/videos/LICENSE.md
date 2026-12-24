@@ -12,7 +12,7 @@ The website code's MIT License excludes the film, its soundtrack and other audio
 
 ## Third-party material
 
-The film incorporates music governed by the Pixabay Content License. Its source and certificate details are recorded in [CREDITS.md](CREDITS.md). Production-tool terms and currently known attribution limits are recorded in [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
+The original 89-second demo incorporates music governed by the Pixabay Content License. Its source and certificate details are recorded in [CREDITS.md](CREDITS.md). Production-tool terms and currently known attribution limits are recorded in [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
 
 A permission from the maintainer covers only rights they hold or are authorized to grant. It does not replace any permission or conditions applicable to third-party music, footage, templates or other material.
 

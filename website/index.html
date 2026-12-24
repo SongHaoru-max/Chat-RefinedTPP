@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chat-RefinedTPP — Local Refined-TPP analysis</title>
-  <meta name="description" content="Explore local TMT-based Refined-TPP analysis for proteins and N-glycosite groups. Watch the demo, compare P2 and G2 inputs and read the v0.5.0 guides.">
+  <meta name="description" content="Explore local TMT-based Refined-TPP analysis for proteins and N-glycosite groups. Watch the demo, compare P2 and G2 inputs and read the v1.0.0 guides.">
   <link rel="canonical" href="https://chat-refinedtpp.com/">
   <meta property="og:title" content="Chat-RefinedTPP — Local Refined-TPP analysis">
   <meta property="og:description" content="Watch the 89-second demo and explore the P2 and G2 workflows.">
@@ -319,7 +319,7 @@
         </a>
       </div>
     </section>
-    <p class="wrap availability" id="download"><a href="#news">Current version · v0.5.0</a> Application source and installers are not yet public.</p>
+    <p class="wrap availability" id="download"><a href="https://github.com/SongHaoru-max/Chat-RefinedTPP">v1.0.0 source</a> · <a href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/docs/QUICKSTART.md">Installation guide</a> · Packaged download pending verification.</p>
 
     <section class="wrap" id="workflows" aria-labelledby="workflows-title">
       <div class="about">
@@ -351,7 +351,7 @@
       <div>
         <article class="route">
           <h3><span>P2</span>Protein-level analysis</h3>
-          <p>Compare treatment with Vehicle using the change in Rm (ΔRm) for each protein quantitative entity (PQE).</p>
+          <p>Compare each treatment with Vehicle for each protein quantitative entity (PQE). Check the direction of ΔRm and search PubMed by gene or accession.</p>
           <dl>
             <div><dt>Input</dt><dd>Protein reporter CSV</dd></div>
             <div><dt>Mapping</dt><dd>Assign each condition and select the Vehicle sample.</dd></div>
@@ -360,7 +360,7 @@
         </article>
         <article class="route g2">
           <h3><span>G2</span>N-glycosite analysis</h3>
-          <p>Compare each N-glycosite Site Group with its matched protein reference (PQE) to assess ΔRm.</p>
+          <p>Test whether a Site Group has higher normalized Rm than its matched protein reference. Check candidate residues against UniProt, PDB or AlphaFold DB, and search PubMed for a specific site such as EGFR N361.</p>
           <dl>
             <div><dt>Inputs</dt><dd>Protein reporter CSV, enriched peptide reporter CSV and matching UniProt FASTA</dd></div>
             <div><dt>Mapping</dt><dd>Map protein and peptide samples separately. Name exactly one protein sample <code>control</code>.</dd></div>
@@ -399,12 +399,16 @@
     <section class="wrap" id="news" aria-labelledby="news-title">
       <h2 id="news-title">Versions and availability</h2>
       <article class="version">
-        <h3>v0.5.0 <span>Current</span></h3>
-        <p>The current version adds report history, keeps model conversations specific to each run and lets you compare results across compatible runs.</p>
+        <h3>v1.0.0 <span>Source available</span></h3>
+        <p>Paired limma analysis, protein and site searches with PubMed MCP, 3D structure views and custom reports with optional AI drafting.</p>
+      </article>
+      <article class="version">
+        <h3>v0.5.0 <span>Earlier version</span></h3>
+        <p>Introduced report history, conversations tied to a run and comparisons across compatible runs.</p>
       </article>
       <article class="version">
         <h3>v0.4.2-fix3 <span>Demo</span></h3>
-        <p>The <a href="#demo">89-second demo</a> shows the original workspace. Both versions use the same P2 and G2 analysis and plotting code.</p>
+        <p>The <a href="#demo">89-second demo</a> shows the original workspace. Its statistical tests predate paired limma.</p>
       </article>
       <p id="subscribe">
         <span>Application downloads are pending. Follow the project on <a href="https://github.com/SongHaoru-max/Chat-RefinedTPP">GitHub</a> for updates.</span>

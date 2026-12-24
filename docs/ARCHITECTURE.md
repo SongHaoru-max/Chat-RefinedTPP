@@ -1,6 +1,6 @@
 # Platform architecture and workflows
 
-Describes the supplied v0.5.0 and v0.4.2-fix3 packages. Application source is not published by these documents. Tables below describe implemented responsibilities; proposed illustration assets are listed in [FIGURES.md](FIGURES.md).
+v1.0.0 supports the two workflows below. The website is a static introduction. The analysis application runs locally.
 
 ## Local application
 
@@ -39,7 +39,7 @@ The supported reporter layout uses `Sample N` / TMT126–131 fields. Both branch
 | 2 | PQE Rm calculation and Vehicle-anchored panel normalization |
 | 3 | Raw-Rm biological-replicate CV QC |
 | 4 | Treatment-wise mean ΔRm population normality assessment |
-| 5 | Statistical significance analysis |
+| 5 | Joint paired limma model with two-sided treatment versus Vehicle contrasts |
 | 6 | Run metadata and completion summary |
 
 ## G2 stages
@@ -54,13 +54,13 @@ The supported reporter layout uses `Sample N` / TMT126–131 fields. Both branch
 | 6 | Raw Rm CV QC, normalized Rm and mean ΔRm using matched PQEs |
 | 7 | Joint Site Group / matched-PQE raw-Rm CV filtering |
 | 8 | Mean ΔRm population distribution and normality assessment |
-| 9 | Statistical significance analysis |
+| 9 | Paired limma comparison of normalized Site Group Rm with matched PQE Rm, upper tail |
 | 10 | Save run metadata |
 
-These stage descriptions follow the supplied native stage definitions. Do not replace them with a generic eight-branch diagram or imply that CV filtering is performed on ΔRm instead of the specified raw-Rm quantities.
+Both workflows block on biological replicate. Population normality is diagnostic. When enabled, BH correction precedes effect and direction filters within each contrast.
 
 ## Evidence and interpretation
 
-Reports reference a selected run's frozen data and configuration. Factual reports remain available without a model. Model interpretations may be generated separately and require scientific review; citations establish source references, not automatic validation of every claim.
+Results use the selected run's frozen inputs, configuration and statistics. Background factual reports and optional model interpretations have separate states. Each custom report belongs to one run. Accepted suggestions retain source information.
 
-v0.5.0 adds report snapshots, selected-run model history, task decision excerpts and compatible-run set comparisons. Candidate glycosites and PQE members remain explicit; a reference match does not resolve every localization ambiguity. Snapshot history is not a separate backup of all scientific inputs. See [version differences](VERSIONS.md).
+PubMed MCP searches a P2 member by protein or a G2 candidate by site. External lookups can send terms, accessions and structure identifiers. G2 preserves ambiguity when multiple candidates share a test. Check UniProt numbering and the PDB chain, or inspect confidence for a predicted structure.

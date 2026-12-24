@@ -1,6 +1,6 @@
 # Third-party notices and production acknowledgements
 
-This record distinguishes the platform integrations documented in the v0.5.0 source package from tools used to produce the public demonstration video. The public repository currently distributes the website and rendered MP4.
+This record distinguishes the platform integrations documented in the v1.0.0 application from tools used to produce the public demonstration video. Application code, media and third-party components have separate scopes.
 
 ## Platform integrations
 
@@ -17,9 +17,13 @@ The source-package notices also acknowledge plotting design guidance from ChenLi
 
 Source: https://github.com/ChenLiu-1996/figures4papers
 
-This list records the integrations checked so far. A complete dependency and asset inventory is still pending before application-source and binary release.
+See [application notices](docs/THIRD_PARTY_NOTICES.md) and the [dependency inventory](docs/DEPENDENCIES.json).
 
-## Demonstration production
+## Launch film and research references
+
+The v1.0.0 workspace uses 3Dmol.js 2.5.3 for structure views. See [3Dmol.js](https://3dmol.org/) and [the paper](https://doi.org/10.1093/bioinformatics/btu829). Credit the original structural records, numbering sources and papers when using their data. R and Bioconductor limma are installed separately. The public [launch film credits](assets/videos/CREDITS.md) distinguish this film from the earlier demo.
+
+## Original demonstration production
 
 The maintainer reports using onetake and video-shotcraft in the demonstration-production workflow.
 
@@ -49,8 +53,8 @@ The upstream documentation specifies separate terms for music, sound effects and
 
 ### Music
 
-The supplied certificate identifies a Pixabay track by Tunetank. Full public credit details are in [the demo credits](assets/videos/CREDITS.md). The original certificate is retained separately and includes the downloader's account identifier.
+For the original 89-second demo, the supplied certificate identifies a Pixabay track by Tunetank. Full public credit details are in [the demo credits](assets/videos/CREDITS.md). The original certificate is retained separately and includes the downloader's account identifier.
 
 ## Project licensing
 
-Upstream works retain their own terms. Original website code and repository documentation use the [MIT License](LICENSE). The [logo policy](LOGO_LICENSE.md) and [video policy](assets/videos/LICENSE.md) specify separate permission requirements. [LICENSING.md](LICENSING.md) defines the scope. The complete platform-source and dependency licensing review is deferred until publication of the analysis application.
+Upstream works retain their own terms. Original application code, website code and repository documentation use the [MIT License](LICENSE). The [logo policy](LOGO_LICENSE.md) and [video policy](assets/videos/LICENSE.md) specify separate permission requirements. [LICENSING.md](LICENSING.md) defines the scope.

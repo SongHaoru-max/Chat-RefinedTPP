@@ -1,0 +1,106 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-24",
+  "system": "Linux x86_64",
+  "environment": {
+    "python": "3.12.16",
+    "comparison_python": "3.13.5",
+    "R": "4.5.0",
+    "limma": "3.62.2",
+    "node": "24.24.0",
+    "browser": "headless Chromium 141"
+  },
+  "full_suite": {
+    "command": "REFINEDTPP_COMPARE_PYTHON=<python3.13> python -m pytest -q tests (existing suite, before the new tests were added)",
+    "passed": 114,
+    "skipped": 0,
+    "failed": 0,
+    "dependency_warnings": [
+      "FastAPI telemetry DeprecationWarning",
+      "pydantic-settings IncompleteFieldDefinitionWarning for lifespan"
+    ],
+    "seconds": 449.44
+  },
+  "cross_interpreter": {
+    "scope": "Matching inputs using the same R environment and paired limma",
+    "P2_CSV_tables_matched": 18,
+    "G2_CSV_tables_matched": 17
+  },
+  "report_tests": {
+    "provider": "Local loopback HTTP fixtures for Responses and Chat Completions",
+    "focused_test_cases": 8,
+    "scope": [
+      "owner, run and revision checks",
+      "one-use preview and provider error handling",
+      "manual mode when provider is absent",
+      "frozen result rows, structure evidence, selected PMIDs, optional abstract excerpts",
+      "numeric/markup checks, malformed replies, stale data, excluded items",
+      "hidden overview and malformed selections"
+    ]
+  },
+  "frontend": {
+    "build": "npm run build passed",
+    "dom": "node test-dom.mjs passed",
+    "e2e": "Chromium using a temporary account, synthetic runs and local API fixtures. No private data or external model connection.",
+    "e2e_checks": [
+      "P2 protein comparison with one of two citations and optional abstract excerpt",
+      "G2 candidate with local fixture for the UniProt and PDB mapping, mapped chain and structure view",
+      "English and Chinese drafts, evidence preview, HTTP 429, stop waiting, close before completion, task switch",
+      "manual summary preservation, selective edits, undo, accept all, language invalidation, reopen",
+      "offline HTML with embedded images and source labels, print iframe, Chromium A4 output from exported HTML",
+      "1440x960 desktop and 390x844 narrow layout",
+      "Delayed task/run responses, changing run and task mid-turn, late report acknowledgement, single submission after transcript refresh failure, draft save across runs.",
+      "Local examples, P2 and G2: one report panel, one factual report job and one report version per analysis. The UI did not POST any automatic reports."
+    ],
+    "browser_workspace_command": "python tests/browser_workspace.py (requires Playwright and Chromium)",
+    "agent_scope": "Per-task in-flight status, active run and saved transcript. No private model service used."
+  },
+  "historical_records": "Other VERIFICATION files refer to earlier builds.",
+  "additional_suite": {
+    "command": "python -m pytest -q tests/test_release_workspace.py",
+    "passed": 7,
+    "failed": 0,
+    "seconds": 14.63,
+    "scope": [
+      "Agent activity and concurrent request isolation",
+      "cancelled, failed, timed out and interrupted reports during figure refresh",
+      "report worker setup failure and retry",
+      "G2 raw p view, BH ties, missing data and unchanged significance"
+    ]
+  },
+  "combined_tests": {
+    "passed": 121,
+    "failed": 0
+  },
+  "plot_checks": "Recomputed BH adjustments from a local G2 significance table and confirmed identical adjusted values within rounding tolerance. Both publication views retain the same hit flags. No input data included.",
+  "scientific_baseline": "The original reference scripts and paired limma formulas are unchanged. The native G2 reader accepts a UTF-8 BOM and the optional overlap plot can be skipped when UpSetPlot is unavailable.",
+  "release_recheck": {
+    "tests": 121,
+    "passed": 121,
+    "skipped": 0,
+    "failed": 0,
+    "dependency_warnings": 2,
+    "elapsed_s": 292.17,
+    "environment": "Linux, Python 3.12.16 and 3.13, R 4.5.0, limma 3.62.2 on PATH",
+    "scope": "Earlier MIT candidate before the G2 input and result heading fixes. Documentation and notices prepared separately."
+  },
+  "maintainer_validation": {
+    "date_reported": "2026-12-24",
+    "status": "Local verification completed by the maintainer before license packaging.",
+    "scope": "No separate operating-system matrix or live provider test details were supplied."
+  },
+  "outside_automated_test_scope": [
+    "Native Windows or macOS installation",
+    "Live third-party LLM output quality and cost",
+    "Availability of remote metadata services",
+    "Public deployment"
+  ],
+  "release_review": {
+    "date": "2026-12-25",
+    "g2_input_tests": 6,
+    "browser_workspace_checks": 6,
+    "frontend_build": "passed",
+    "dom_interactions": "passed",
+    "scope": "Tests of G2 input validation and native stages, empty FDR selections, task and run switches, Agent state, draft isolation, report requests and saved-turn recovery."
+  }
+}
