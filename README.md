@@ -16,7 +16,7 @@ Compare thermal shifts in proteins and N-glycosite groups. Connect results to pa
 
 **Principal Developer & Maintainer: Haoru Song (宋昊儒)**
 
-[Website](https://chat-refinedtpp.com/) · [Launch film](https://chat-refinedtpp.com/#film) · [Original demo](https://chat-refinedtpp.com/#demo) · [Documentation](docs/README.md) · [Feedback](https://github.com/SongHaoru-max/Chat-RefinedTPP/issues/new/choose)
+[Website](https://chat-refinedtpp.com/) · [Launch film](https://chat-refinedtpp.com/#film) · [Original demo](https://chat-refinedtpp.com/#demo) · [Documentation](docs/README.md) · [Cite](https://chat-refinedtpp.com/#research) · [Feedback](https://github.com/SongHaoru-max/Chat-RefinedTPP/issues/new/choose)
 
 </div>
 
@@ -68,9 +68,19 @@ The original demo predates paired limma. Older runs retain their original statis
 
 ## 📚 Research and citation
 
-The underlying Refined-TPP experimental method was reported by **Guoli Wang et al., J. Am. Chem. Soc. (2025), DOI: [10.1021/jacs.5c08065](https://doi.org/10.1021/jacs.5c08065)**.
+**Software** · Cite the version you used for analysis.
 
-Record the exact Chat-RefinedTPP version, input provenance and analysis parameters when reporting results. Platform publication details and a software citation record will be added when available; the method reference is not a substitute for identifying the software version.
+> Song, H. (2026). *Chat-RefinedTPP* (Version 1.0.0) [Computer software]. GitHub. [https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/tag/v1.0.0](https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/tag/v1.0.0)
+
+[Software BibTeX](https://chat-refinedtpp.com/citations/Chat-RefinedTPP-v1.0.0.bib) · [Software RIS](https://chat-refinedtpp.com/citations/Chat-RefinedTPP-v1.0.0.ris) · [CITATION.cff](CITATION.cff)
+
+**Experimental method** · For Refined-TPP or GTSP experiments, also cite the original study.
+
+> Wang, G., Ma, S., Song, H., Liang, Y., Li, X., Zhang, L., Lu, H., & Zhang, Y. (2025). A Chemoproteomic Approach for System-Wide and Site-Specific Uncovering of Functional Protein N-Glycosylation. *Journal of the American Chemical Society, 147*(27), 24127–24139. [https://doi.org/10.1021/jacs.5c08065](https://doi.org/10.1021/jacs.5c08065)
+
+[Method BibTeX](https://chat-refinedtpp.com/citations/Wang-2025-Refined-TPP.bib) · [Method RIS](https://chat-refinedtpp.com/citations/Wang-2025-Refined-TPP.ris)
+
+For reproducibility, report the input data source, replicate mapping and analysis settings.
 
 ## 🙏 Acknowledgments and contact
 

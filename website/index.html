@@ -180,6 +180,13 @@
     #research h3 { font-size: 1.06rem; letter-spacing: 0; }
     #research a, footer a { color: #b9ddff; }
     #research p { font-size: .96rem; color: #cfdef6; margin: .75rem 0 .45rem; }
+    #research .citations { grid-template-columns: 22% minmax(0, 1fr) minmax(0, 1fr); }
+    #research .citations p { overflow-wrap: anywhere; }
+    #research .citations p + p { margin-top: 0; }
+    .citations article { display: flex; flex-direction: column; align-items: flex-start; }
+    .citations article > .out { margin-top: auto; }
+    .citations .formats { display: flex; gap: .35rem 1.15rem; flex-wrap: wrap; margin-top: .95rem; }
+    .citations .formats a { padding-block: .18rem; }
     #research #acknowledgments { border-top: 1px solid #ffffff30; padding-block: 2.5rem; row-gap: 1.25rem; }
     #acknowledgments h2 { font-size: clamp(1.3rem, 2.1vw, 1.8rem); letter-spacing: -.03em; }
     #acknowledgments .credits { grid-column: span 2; }
@@ -212,8 +219,8 @@
       #workflows { grid-template-columns: 36% 1fr; gap: 6%; }
       .route { padding-left: 3.2rem; }
       .route dl div { display: block; }
-      #research .wrap { grid-template-columns: 1fr 1fr; gap: 1.8rem; }
-      #research h2 { grid-column: 1/-1; }
+      #research .wrap, #research .citations { grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+      #research .cite-heading { grid-column: 1/-1; }
       .field { width: 116%; left: -8%; }
       .hero { overflow: hidden; }
     }
@@ -468,16 +475,29 @@
     </section>
 
     <section id="research" aria-labelledby="research-title">
-      <div class="wrap">
-        <h2 id="research-title">How to cite</h2>
-        <article>
-          <h3>Refined-TPP method</h3>
-          <p>Guoli Wang et al., <em>Journal of the American Chemical Society</em> (2025).</p>
-          <a class="out" href="https://doi.org/10.1021/jacs.5c08065">DOI 10.1021/jacs.5c08065</a>
-        </article>
-        <article>
+      <div class="wrap citations">
+        <div class="cite-heading">
+          <h2 id="research-title">How to cite</h2>
+          <p>Cite the software version you used. For Refined-TPP or GTSP experiments, also cite the method paper.</p>
+        </div>
+        <article id="cite-software">
           <h3>Chat-RefinedTPP software</h3>
-          <p>Cite Haoru Song, Chat-RefinedTPP and the version you used. Record the input data source, replicate mapping and analysis settings.</p>
+          <p>Song, H. (2026). <em>Chat-RefinedTPP</em> (Version 1.0.0) [Computer software]. GitHub.</p>
+          <p>Report the input data source, replicate mapping and analysis settings.</p>
+          <a class="out" href="https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/tag/v1.0.0">v1.0.0 release</a>
+          <div class="formats">
+            <a href="citations/Chat-RefinedTPP-v1.0.0.bib" download aria-label="BibTeX for Chat-RefinedTPP v1.0.0">BibTeX</a>
+            <a href="citations/Chat-RefinedTPP-v1.0.0.ris" download aria-label="RIS for Chat-RefinedTPP v1.0.0">RIS</a>
+          </div>
+        </article>
+        <article id="cite-method">
+          <h3>Refined-TPP and GTSP methods</h3>
+          <p>Wang, G. et al. (2025). A Chemoproteomic Approach for System-Wide and Site-Specific Uncovering of Functional Protein N-Glycosylation. <em>J. Am. Chem. Soc.</em> <strong>147</strong> (27), 24127–24139.</p>
+          <a class="out" href="https://doi.org/10.1021/jacs.5c08065">DOI 10.1021/jacs.5c08065</a>
+          <div class="formats">
+            <a href="citations/Wang-2025-Refined-TPP.bib" download aria-label="BibTeX for the Refined-TPP and GTSP paper">BibTeX</a>
+            <a href="citations/Wang-2025-Refined-TPP.ris" download aria-label="RIS for the Refined-TPP and GTSP paper">RIS</a>
+          </div>
         </article>
       </div>
       <section class="wrap" id="acknowledgments" aria-labelledby="acknowledgments-title">
