@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "Please cite the version of Chat-RefinedTPP used for analysis. For Refined-TPP or GTSP experiments, also cite the method paper listed in references."
+type: software
+title: "Chat-RefinedTPP"
+authors:
+  - family-names: "Song"
+    given-names: "Haoru"
+    affiliation: "Fudan University"
+    orcid: "https://orcid.org/0009-0007-5165-5858"
+version: "1.0.0"
+date-released: 2026-12-25
+commit: "e75ee0da805785e85eca15454c091e08fa87aacf"
+license: MIT
+repository-code: "https://github.com/SongHaoru-max/Chat-RefinedTPP"
+url: "https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/tag/v1.0.0"
+references:
+  - type: article
+    title: "A Chemoproteomic Approach for System-Wide and Site-Specific Uncovering of Functional Protein N-Glycosylation"
+    authors:
+      - family-names: "Wang"
+        given-names: "Guoli"
+      - family-names: "Ma"
+        given-names: "Shiyun"
+      - family-names: "Song"
+        given-names: "Haoru"
+      - family-names: "Liang"
+        given-names: "Yuying"
+      - family-names: "Li"
+        given-names: "Xinze"
+      - family-names: "Zhang"
+        given-names: "Lei"
+      - family-names: "Lu"
+        given-names: "Haojie"
+      - family-names: "Zhang"
+        given-names: "Ying"
+    journal: "Journal of the American Chemical Society"
+    year: 2025
+    volume: 147
+    issue: 27
+    start: 24127
+    end: 24139
+    doi: "10.1021/jacs.5c08065"
