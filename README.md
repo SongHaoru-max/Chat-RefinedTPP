@@ -24,7 +24,7 @@ Compare thermal shifts in proteins and N-glycosite groups. Connect results to pa
 
 Chat-RefinedTPP runs TMT-based Refined-TPP analysis on your computer. You map samples and approve each run. Fixed pipelines calculate the results. An optional agent helps you review the design and evidence.
 
-**Availability** · The application source is included here. The packaged download is pending release verification.
+**[Download v1.0.0 (ZIP)](https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/download/v1.0.0/Chat-RefinedTPP-v1.0.0-MIT.zip)** · [SHA-256](https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/download/v1.0.0/SHA256SUMS.txt) · [Release notes](https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/tag/v1.0.0) · [Installation](docs/QUICKSTART.md)
 
 [![EGFR N361 in the 90-second launch film](website/docs/assets/launch-preview.jpg)](https://chat-refinedtpp.com/#film)
 
@@ -74,7 +74,15 @@ Record the exact Chat-RefinedTPP version, input provenance and analysis paramete
 
 ## 🙏 Acknowledgments and contact
 
-Developed and maintained by **Haoru Song (宋昊儒)**, Haojie Lu Lab, Fudan University. The platform builds on the Refined-TPP methodology and uses technologies including React, FastAPI, LangGraph, assistant-ui and thinking-orbs, with plotting guidance from figures4papers. See [third-party notices](THIRD_PARTY_NOTICES.md) for currently recorded scope and attribution.
+Developed and maintained by **Haoru Song (宋昊儒)**, Haojie Lu Lab, Fudan University.
+
+I am grateful to three colleagues for their contributions to the research behind Chat-RefinedTPP.
+
+- **Hanxiang Xiao (萧瀚翔)** helped refine the data analysis workflow and assisted with the wet-lab experiments.
+- **Yisheng Wang (王奕升)** took primary responsibility for optimizing the experimental conditions for G2 and conducting the main experiments.
+- **Guoli Wang (王国力)** developed glyco-dependent thermal shift profiling (GTSP) and is the first author of the [*JACS* paper introducing the method](https://doi.org/10.1021/jacs.5c08065).
+
+The platform builds on the Refined-TPP methodology and uses technologies including React, FastAPI, LangGraph, assistant-ui and thinking-orbs, with plotting guidance from figures4papers. See [third-party notices](THIRD_PARTY_NOTICES.md) for currently recorded scope and attribution.
 
 Use [GitHub Issues](https://github.com/SongHaoru-max/Chat-RefinedTPP/issues/new/choose) for functional bugs, documentation feedback and feature requests. Follow the [security policy](SECURITY.md) for private vulnerability reports and the [code of conduct](CODE_OF_CONDUCT.md) in project discussions.
 

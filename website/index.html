@@ -125,7 +125,6 @@
     #download h2 { font-size: clamp(1.95rem, 3.6vw, 3rem); margin: .6rem 0 1rem; }
     #download p:not(.label) { color: var(--muted); }
     .get { display: grid; gap: .65rem; text-align: center; font-size: .93rem; }
-    .get .state { text-wrap: balance; }
     .get .release { background: var(--blue); color: white; text-decoration: none; }
     .get .release:hover { background: #0b347e; }
     .archive { margin-top: .7rem; }
@@ -181,6 +180,12 @@
     #research h3 { font-size: 1.06rem; letter-spacing: 0; }
     #research a, footer a { color: #b9ddff; }
     #research p { font-size: .96rem; color: #cfdef6; margin: .75rem 0 .45rem; }
+    #research #acknowledgments { border-top: 1px solid #ffffff30; padding-block: 2.5rem; row-gap: 1.25rem; }
+    #acknowledgments h2 { font-size: clamp(1.3rem, 2.1vw, 1.8rem); letter-spacing: -.03em; }
+    #acknowledgments .credits { grid-column: span 2; }
+    #acknowledgments .credits p { margin: 0; }
+    #acknowledgments .credits p + p { margin-top: .8rem; }
+    #acknowledgments strong { color: white; font-weight: 600; }
     footer .wrap { border-top: 1px solid #ffffff30; display: flex; justify-content: space-between; flex-wrap: wrap; padding-block: 1.8rem; gap: 1rem; font-size: .9rem; }
 
     dialog { width: min(94vw, 62rem); border: 0; color: var(--ink); padding: 0; border-radius: .75rem; }
@@ -242,6 +247,7 @@
       .version h3 { margin-bottom: .55rem; }
       #research .wrap { padding-block: 3rem; }
       #research h3 { margin-top: 1.85rem; }
+      #acknowledgments h2 { margin-bottom: 1.25rem; }
       footer .wrap { max-width: 34rem; }
     }
     @media (max-width: 31rem) {
@@ -271,7 +277,7 @@
       <nav aria-label="Main navigation">
         <a href="#workflows">Workflows</a>
         <a href="#docs">Docs</a>
-        <a href="#download">Release</a>
+        <a href="#download">Download</a>
         <a href="#demo">Demo</a>
         <a href="#research">Cite</a>
       </nav>
@@ -317,7 +323,7 @@
         <p class="lede">Compare thermal shifts across proteins and N-glycosites. Explore structures, find papers on PubMed and write a report from your results.</p>
         <div class="actions">
           <a class="btn primary" data-film="new" href="assets/videos/Chat-RefinedTPP-v1.0.0.mp4"><span class="play" aria-hidden="true"></span>Watch launch film <small>1:30</small></a>
-          <a class="btn" href="#download">Release details <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="#download">Download v1.0.0 <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
@@ -427,12 +433,12 @@
         <div>
           <p class="label">Local application</p>
           <h2 id="news-title">Chat-RefinedTPP v1.0.0</h2>
-          <p>Requires Python 3.12 or later, R and Bioconductor limma. The package includes the built interface. You can run both analyses without a model key.</p>
+          <p>Requires Python 3.12 or later, R and Bioconductor limma. The package includes the built interface. You can run both analyses without a model key. <a href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/v1.0.0/docs/QUICKSTART.md">Installation guide</a></p>
         </div>
         <div class="get">
           <!-- ACTIONS -->
-          <p class="state">The application download is pending.</p>
-          <a class="btn release" href="https://github.com/SongHaoru-max/Chat-RefinedTPP/blob/main/docs/QUICKSTART.md">Check requirements</a>
+          <a class="btn release" href="https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/download/v1.0.0/Chat-RefinedTPP-v1.0.0-MIT.zip">Download v1.0.0 ZIP</a>
+          <div><a href="https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256</a> · <a href="https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/tag/v1.0.0">Release notes</a></div>
           <!-- END ACTIONS -->
         </div>
       </div>
@@ -474,6 +480,14 @@
           <p>Cite Haoru Song, Chat-RefinedTPP and the version you used. Record the input data source, replicate mapping and analysis settings.</p>
         </article>
       </div>
+      <section class="wrap" id="acknowledgments" aria-labelledby="acknowledgments-title">
+        <h2 id="acknowledgments-title">Acknowledgments</h2>
+        <div class="credits">
+          <p><strong>Hanxiang Xiao <span lang="zh-CN">(萧瀚翔)</span></strong> helped refine the data analysis workflow and assisted with the wet-lab experiments.</p>
+          <p><strong>Yisheng Wang <span lang="zh-CN">(王奕升)</span></strong> took the lead in optimizing the experimental conditions for G2 and conducting the main experiments.</p>
+          <p><strong>Guoli Wang <span lang="zh-CN">(王国力)</span></strong> developed glyco-dependent thermal shift profiling (GTSP) and is the first author of the <a href="https://doi.org/10.1021/jacs.5c08065"><em>JACS</em> paper introducing the method</a>.</p>
+        </div>
+      </section>
     </section>
   </main>
 
