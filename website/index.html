@@ -185,6 +185,13 @@
     #research .citations p + p { margin-top: 0; }
     .citations article { display: flex; flex-direction: column; align-items: flex-start; }
     .citations article > .out { margin-top: auto; }
+    #research .doi-badge {
+      display: inline-flex; max-width: 100%; margin-top: auto; border-radius: .24rem;
+      font-size: .875rem; line-height: 1.4; color: #fff; background: #125ba0; text-decoration: none;
+    }
+    .doi-badge span { padding: .24rem .5rem; overflow-wrap: anywhere; }
+    .doi-badge span:first-child { background: #334867; border-radius: .24rem 0 0 .24rem; }
+    .doi-badge:hover span:last-child { text-decoration: underline; }
     .citations .formats { display: flex; gap: .35rem 1.15rem; flex-wrap: wrap; margin-top: .95rem; }
     .citations .formats a { padding-block: .18rem; }
     #research #acknowledgments { border-top: 1px solid #ffffff30; padding-block: 2.5rem; row-gap: 1.25rem; }
@@ -479,12 +486,13 @@
         <div class="cite-heading">
           <h2 id="research-title">How to cite</h2>
           <p>Cite the software version you used. For Refined-TPP or GTSP experiments, also cite the method paper.</p>
+          <a class="out" href="https://doi.org/10.5281/zenodo.25618160">All versions on Zenodo</a>
         </div>
         <article id="cite-software">
           <h3>Chat-RefinedTPP software</h3>
-          <p>Song, H. (2026). <em>Chat-RefinedTPP</em> (Version 1.0.0) [Computer software]. GitHub.</p>
+          <p>Song, H. (2026). <em>Chat-RefinedTPP</em> (Version 1.0.0) [Computer software]. Zenodo.</p>
           <p>Report the input data source, replicate mapping and analysis settings.</p>
-          <a class="out" href="https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/tag/v1.0.0">v1.0.0 release</a>
+          <a class="doi-badge" href="https://doi.org/10.5281/zenodo.25618161" aria-label="DOI 10.5281/zenodo.25618161 for Chat-RefinedTPP v1.0.0"><span>DOI</span> <span>10.5281/zenodo.25618161</span></a>
           <div class="formats">
             <a href="citations/Chat-RefinedTPP-v1.0.0.bib" download aria-label="BibTeX for Chat-RefinedTPP v1.0.0">BibTeX</a>
             <a href="citations/Chat-RefinedTPP-v1.0.0.ris" download aria-label="RIS for Chat-RefinedTPP v1.0.0">RIS</a>
