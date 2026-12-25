@@ -3,6 +3,7 @@
 <img src="docs/assets/chat-refinedtpp-logo.png" width="180" height="180" alt="Chat-RefinedTPP logo">
 
 [![Version 1.0.0](https://img.shields.io/badge/Version-1.0.0-3b82f6)](docs/VERSIONS.md)
+[![DOI for v1.0.0: 10.5281/zenodo.25618161](https://zenodo.org/badge/DOI/10.5281/zenodo.25618161.svg)](https://doi.org/10.5281/zenodo.25618161)
 [![Python 3.12 or newer for v1.0.0](https://img.shields.io/badge/Python-3.12%2B-3776ab?logo=python&logoColor=white)](docs/QUICKSTART.md)
 [![Supported pipelines P2 and G2](https://img.shields.io/badge/Pipelines-P2%20%2F%20G2-0f766e)](docs/ARCHITECTURE.md)
 [![Application, website and documentation licensed under MIT](https://img.shields.io/badge/License-MIT-64748b)](LICENSING.md)
@@ -70,9 +71,11 @@ The original demo predates paired limma. Older runs retain their original statis
 
 **Software** · Cite the version you used for analysis.
 
-> Song, H. (2026). *Chat-RefinedTPP* (Version 1.0.0) [Computer software]. GitHub. [https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/tag/v1.0.0](https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/tag/v1.0.0)
+> Song, H. (2026). *Chat-RefinedTPP* (Version 1.0.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25618161](https://doi.org/10.5281/zenodo.25618161)
 
 [Software BibTeX](https://chat-refinedtpp.com/citations/Chat-RefinedTPP-v1.0.0.bib) · [Software RIS](https://chat-refinedtpp.com/citations/Chat-RefinedTPP-v1.0.0.ris) · [CITATION.cff](CITATION.cff)
+
+For the project as a whole, use the [DOI for all versions](https://doi.org/10.5281/zenodo.25618160).
 
 **Experimental method** · For Refined-TPP or GTSP experiments, also cite the original study.
 

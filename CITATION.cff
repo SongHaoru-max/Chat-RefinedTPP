@@ -9,10 +9,12 @@ authors:
     orcid: "https://orcid.org/0009-0007-5165-5858"
 version: "1.0.0"
 date-released: 2026-12-25
+doi: "10.5281/zenodo.25618161"
 commit: "e75ee0da805785e85eca15454c091e08fa87aacf"
 license: MIT
 repository-code: "https://github.com/SongHaoru-max/Chat-RefinedTPP"
-url: "https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/tag/v1.0.0"
+repository-artifact: "https://github.com/SongHaoru-max/Chat-RefinedTPP/releases/tag/v1.0.0"
+url: "https://zenodo.org/records/25618161"
 references:
   - type: article
     title: "A Chemoproteomic Approach for System-Wide and Site-Specific Uncovering of Functional Protein N-Glycosylation"
